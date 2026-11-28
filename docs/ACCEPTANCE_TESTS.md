@@ -19,6 +19,7 @@ All rows below passed.
 | Browser on the live site | All eight scenarios submitted through the form; the "local checks only" notice; 375 px width (X11) |
 | Supabase SQL editor, `set role anon` | X3: permission denied |
 | Automated tests and build on the development machine | X8 (simulated failures), X9 |
+| Browser, local app started with a wrong encryption key | X8: the screen showed the error, no decision, and the earlier Approved status was kept |
 
 The first live run of the script reported 5 failures caused by a mistake in the script (it counted the deciding results twice). After correcting the script, all 36 passed.
 

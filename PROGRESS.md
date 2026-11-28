@@ -205,6 +205,7 @@ Test results:
 - All eight scenarios submitted through the live form gave the expected decision.
 - Anonymous database role: permission denied. 375 px: no sideways scrolling.
 - Fixed: header buttons overflowed by a few pixels on windows narrower than any phone.
+- Forced a failure locally (wrong encryption key): the screen showed which stage failed and no decision; VF-00001 kept its Approved status.
 
 Before recording the demo:
 - The database is full of test submissions. Reset it (needs the owner's go-ahead):

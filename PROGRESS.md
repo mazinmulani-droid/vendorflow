@@ -20,8 +20,8 @@ Deadline: **30 Nov 2026, 11:59 PM IST**
 - [x] `npm test`, `npm run lint`, `npm run build` pass
 - [x] `supabase/schema.sql` runs cleanly (twice) on a temporary local Postgres
 - [x] Local Git repository with first commit
-- [ ] Supabase project created and `schema.sql` run (owner)
-- [ ] `.env.local` filled in and `npm run check:setup` passes (owner)
+- [x] Supabase project created and `schema.sql` run
+- [x] `.env.local` filled in and `npm run check:setup` passes
 - [x] Private GitHub repository `mazinmulani-droid/vendorflow` created and code pushed
 - [ ] Vercel deployment loads and shows Database "Ready" (owner)
 
@@ -67,9 +67,16 @@ Changes from the plan:
 - Added `vercel.json` so server functions run in Mumbai (`bom1`), next to the database.
 - Supabase announced maintenance on 30 Nov, 18:30–20:30 (as shown in its dashboard). Do not plan the demo recording or final checks in that window.
 
+### 29 Nov 2026 — Supabase done
+- Project `vendorflow` (Mumbai) created; `schema.sql` run in the SQL editor ("Success. No rows returned").
+- The owner added the secret key. `npm run check:setup` against the real project: all PASS (4 tables, private bucket).
+- Local app: `/api/health` returns `database: "ready"` and the home page shows "Ready"; no console errors.
+- Next: Vercel deployment.
+
 ## Open decisions
 - None.
 
 ## Known issues
-- Not yet tested against a real Supabase project or on Vercel.
+- Not yet tested on Vercel.
+- The Browser pane could not copy to the system clipboard; the owner copied the Supabase key from Chrome.
 - `npm install` warns that ESLint 9 (chosen by the Next.js template) is no longer supported. No effect on the app.

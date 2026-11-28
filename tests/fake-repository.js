@@ -15,16 +15,81 @@ export function createFakeRepository({ failOn } = {}) {
   const submissions = [];
   const documents = [];
   const files = new Map();
+  const runs = [];
+  const stages = [];
   let counter = 0;
 
   const maybeFail = (step) => {
     if (failOn === step) throw new Error(`secret database detail: ${step} failed`);
   };
 
+  const withStages = (run) => ({ ...run, run_stages: stages.filter((s) => s.run_id === run.id) });
+
   return {
     submissions,
     documents,
     files,
+    runs,
+    stages,
+
+    async findRelated({ id, pan, accountFingerprint, email, phone }) {
+      maybeFail("findRelated");
+      const matches = (a, b) => Boolean(a) && a === b;
+      return submissions
+        .filter((s) => s.id !== id && ["approved", "pending", "rejected"].includes(s.status))
+        .filter(
+          (s) =>
+            matches(pan, s.pan) ||
+            matches(accountFingerprint, s.account_fingerprint) ||
+            matches(email, s.email) ||
+            matches(phone, s.phone)
+        )
+        .map((s) => ({
+          id: s.id,
+          referenceCode: s.reference_code,
+          status: s.status,
+          createdAt: s.created_at,
+          pan: s.pan ?? "",
+          accountFingerprint: s.account_fingerprint ?? "",
+          email: s.email ?? "",
+          phone: s.phone ?? "",
+        }));
+    },
+
+    async listRuns(submissionId) {
+      return runs
+        .filter((run) => run.submission_id === submissionId)
+        .sort((a, b) => b.run_number - a.run_number)
+        .map(withStages);
+    },
+
+    async createRun(row) {
+      maybeFail("createRun");
+      const taken = runs.some(
+        (r) => r.submission_id === row.submission_id && r.run_number === row.run_number
+      );
+      if (taken) return null;
+      const saved = { ...row, id: randomUUID() };
+      runs.push(saved);
+      return { ...saved };
+    },
+
+    async saveStage(row) {
+      maybeFail(`saveStage:${row.stage_key}`);
+      stages.push(structuredClone(row));
+    },
+
+    async updateRun(id, changes) {
+      if (changes.status === "completed") maybeFail("completeRun");
+      const run = runs.find((r) => r.id === id);
+      Object.assign(run, changes);
+      return { ...run };
+    },
+
+    async updateSubmission(id, changes) {
+      if (changes.latest_run_id) maybeFail("finishSubmission");
+      Object.assign(submissions.find((s) => s.id === id), changes);
+    },
 
     async insertSubmission(row) {
       maybeFail("insertSubmission");
@@ -64,7 +129,7 @@ export function createFakeRepository({ failOn } = {}) {
       maybeFail("get");
       const submission = submissions.find((s) => s.id === id);
       return submission
-        ? { submission, documents: documents.filter((d) => d.submission_id === id) }
+        ? { submission: { ...submission }, documents: documents.filter((d) => d.submission_id === id) }
         : null;
     },
   };

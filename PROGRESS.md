@@ -7,8 +7,8 @@ Deadline: **30 Nov 2026, 11:59 PM IST**
 | — | Planning & architecture | ✅ Done (29 Nov), approved |
 | 0 | Project setup & first deploy | ✅ Done (29 Nov) — live at https://vendorflow-lemon.vercel.app |
 | 1 | Validation engine + unit tests | ✅ Done (29 Nov) |
-| 2 | Data layer & intake API | ✅ Done (29 Nov), not yet pushed |
-| 3 | Pipeline runner & streaming run API | ⬜ |
+| 2 | Data layer & intake API | ✅ Done (29 Nov) |
+| 3 | Pipeline runner & streaming run API | 🟨 Done and tested locally (29 Nov). Live streaming test needs a push |
 | 4 | Submission form & live run view (happy path E2E) | ⬜ |
 | 5 | Dashboard, run history, rules page | ⬜ |
 | 6 | Edge cases, samples, seed, production acceptance | ⬜ (must-have line) |
@@ -128,8 +128,33 @@ Not done:
 - Phase 2 has not been tested on the live Vercel site (not pushed).
 - Test data left in Supabase: VF-00001 and VF-00002 (samples), VF-00003 and VF-00004 (blank, each with a 3 MB junk file from the problem above).
 
+### 29 Nov 2026 — Phase 3: pipeline runner and streaming API
+Phase 2 was pushed to GitHub at the start of this phase.
+
+Done:
+- `lib/pipeline/run-pipeline.js`: runs the nine stages, saves each before reporting it, then saves the decision and follow-up.
+- `POST /api/submissions/:id/runs` streams one JSON line per event (NDJSON). `GET /api/submissions/:id` now includes run history.
+- `npm run verify -- VF-00001` prints stages as they arrive.
+
+Rules for failures and repeats:
+- A failing stage is marked `error`; the run gets no decision. A submission that already had a decision keeps it.
+- A second run is refused (409) while one is in progress; a run stuck for more than 60 s is closed as interrupted.
+- A run completes even if the viewer disconnects.
+
+Test results:
+- Vitest: 253 of 253 passed (19 files). ESLint: no problems. Production build: passed.
+- Real Supabase, local app: HP approved, disguised file pending (R-DOC-02), reused account rejected (R-DUP-02), repeat application rejected (R-DUP-01); lines arrived about 0.6 s apart with a 0.5 s pause; re-running the baseline vendor stayed approved; two simultaneous starts gave one run and one 409; a run finished after the viewer left; detail replies contained no secrets.
+
+Improved during testing:
+- The duplicate searches now run at the same time (stage time fell from about 500 ms to 150 ms).
+
+Test data now in Supabase: VF-00001 to VF-00007. VF-00005 is the approved baseline vendor (Northwind). VF-00003 and VF-00004 are blank junk from the Phase 2 problem.
+
+Known limitation:
+- Two different submissions verified at exactly the same moment cannot see each other in the duplicate checks.
+
 ## Open decisions
-- Delete the four test submissions now, or leave them for the Phase 6 reset.
+- Delete the test submissions now, or leave them for the Phase 6 reset.
 
 ## Known issues
 - The Browser pane could not copy to the system clipboard; the owner copied the Supabase key from Chrome.

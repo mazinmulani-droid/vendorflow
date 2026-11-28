@@ -10,11 +10,12 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60; // seconds allowed on Vercel
 
 const STREAM_HEADERS = {
-  "Content-Type": "application/x-ndjson; charset=utf-8",
+  // The body is NDJSON text, but it is labelled as plain bytes on purpose: Vercel
+  // compresses text and JSON replies, and compressed lines were sometimes held
+  // back for several seconds and then delivered all at once.
+  "Content-Type": "application/octet-stream",
+  "X-Content-Type-Options": "nosniff",
   "Cache-Control": "no-store, no-transform",
-  // Stops the host compressing the stream: compressed lines were sometimes held
-  // back for several seconds on Vercel, then delivered all at once.
-  "Content-Encoding": "identity",
   "X-Accel-Buffering": "no",
 };
 

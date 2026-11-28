@@ -39,9 +39,9 @@ describe("POST /api/submissions/:id/runs", () => {
     const response = await post(id);
     const events = lines(await response.text());
 
-    expect(response.headers.get("content-type")).toContain("application/x-ndjson");
+    // A type the host does not compress, so lines are not held back.
+    expect(response.headers.get("content-type")).toBe("application/octet-stream");
     expect(response.headers.get("cache-control")).toContain("no-transform");
-    expect(response.headers.get("content-encoding")).toBe("identity");
     expect(events).toHaveLength(20);
     expect(events.at(-1).run.decision).toBe("approved");
   });

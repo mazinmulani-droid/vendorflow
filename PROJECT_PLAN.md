@@ -128,7 +128,7 @@ A submission can be re-run (e.g. after a related vendor is approved), so run his
 - **PAN/GSTIN masked** in the dashboard list (`AAPC•••••K`); shown in full only on the detail page.
 - **Documents:** private storage bucket; viewing a file requests a signed URL that expires after 60 seconds.
 - **Secrets:** only in `.env.local` (git-ignored) and Vercel environment settings. `.env.example` lists names without values.
-- **Upload limits:** PDF/PNG/JPEG only, max 2 MB per file (Vercel caps request bodies at ~4.5 MB; production would upload straight to storage with signed upload URLs).
+- **Upload limits:** PDF/PNG/JPEG only, max 2 MB per file and 4 MB per submission (Vercel caps request bodies at ~4.5 MB; production would upload straight to storage with signed upload URLs).
 
 ## 8. Page, component and file structure
 
@@ -161,7 +161,9 @@ vendorflow/
 ├── lib/
 │   ├── constants.js            RULES_VERSION, limits, stage list
 │   ├── supabase/server.js      creates the server-only Supabase client
-│   ├── security/crypto.js      encryptAccount, accountFingerprint, maskAccount, maskPan
+│   ├── security/               crypto.js (encrypt, fingerprint) · mask.js (display masking)
+│   ├── intake/                 read-form.js · create-submission.js
+│   ├── api/responses.js        shared API replies
 │   ├── validation/
 │   │   ├── reference-data.js   GST state codes, PAN holder-type codes, IFSC bank codes, pincode regions
 │   │   ├── identifiers.js      isValidPan, gstinCheckDigit, isValidGstin, isValidIfsc, …
@@ -175,7 +177,7 @@ vendorflow/
 │   │   ├── follow-up.js        builds vendor email + reviewer notes
 │   │   └── run-pipeline.js     runs stages in order, saves results, emits progress events
 │   ├── samples/scenarios.js    synthetic demo submissions with fresh identifiers
-│   └── db/repository.js        every database read/write in one place
+│   └── db/                     repository.js (every read/write) · submission-mapper.js
 ├── tests/                      Vitest: identifiers, name match, decision rules, scenario tests
 ├── public/samples/             synthetic PDFs/images + one disguised file for edge case E5
 ├── scripts/

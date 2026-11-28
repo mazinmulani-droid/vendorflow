@@ -103,7 +103,7 @@ Baseline data (from `scripts/seed-demo.mjs`): **Northwind Office Supplies Pvt Lt
 | X2 | Open a document via "View" | Opens via signed URL; the same URL fails after 60 s | |
 | X3 | Fetch `<supabase-url>/rest/v1/submissions` with the anon key | Returns empty / denied (RLS) | |
 | X4 | Open a storage file path directly (public URL) | Denied (private bucket) | |
-| X5 | Upload a 3 MB file or a `.docx` | Refused at upload with a clear message | |
+| X5 | Upload a 3 MB file, more than 4 MB in total, or a `.docx` | Refused at upload with a clear message; nothing saved | |
 | X6 | Submit an almost empty form | Accepted; pipeline returns **Pending** listing every missing field | |
 | X7 | Lowercase/space-padded PAN `  aapca1234k` | Normalised and validated, not rejected for case | |
 | X8 | Simulated pipeline failure (bad env in local test) | Run marked `error`; UI shows the error; no decision shown | |

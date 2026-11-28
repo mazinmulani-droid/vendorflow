@@ -35,6 +35,8 @@ npm test         # Vitest unit + scenario tests
 npm run lint     # ESLint
 npm run build    # production build — must pass before every commit
 npm run check:setup               # settings, tables and bucket (needs .env.local)
+npm run submit:sample -- happy_path   # POST a synthetic submission to localhost:3000
+npm run inspect -- VF-00001           # show and verify how a submission is stored
 node scripts/seed-demo.mjs        # (Phase 6) load baseline demo vendors
 node scripts/generate-samples.mjs # (Phase 6) regenerate synthetic sample documents
 ```
@@ -53,6 +55,8 @@ node scripts/generate-samples.mjs # (Phase 6) regenerate synthetic sample docume
 ## Architecture rules
 
 - **All database/storage access is server-side**, via `lib/db/repository.js` using the service-role client in `lib/supabase/server.js`. Never import these from a client component. Never expose `SUPABASE_SERVICE_ROLE_KEY` or `ENCRYPTION_KEY` to the browser (no `NEXT_PUBLIC_` prefix).
+- Restart `npm run dev` after changing shared files in `lib/`: a long-running server once kept an old `constants.js` and silently lost the upload limits.
+- API replies are built only through the view functions in `lib/db/submission-mapper.js`, so encrypted values and storage paths are never sent to the browser.
 - Cache Components is deliberately off in `next.config.mjs`. API routes that read live data set `export const dynamic = "force-dynamic"`.
 - `lib/` files that scripts run with plain Node use relative imports with the `.js` extension; app code may use the `@/` alias.
 - **Pipeline code is pure where possible.** `lib/validation/*`, `lib/pipeline/{checks,decide,follow-up}.js` and `lib/pipeline/stages/*` must not import Supabase; database lookups are passed in as functions so tests can use an in-memory fake.

@@ -9,7 +9,9 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check:setup": "node scripts/check-setup.mjs"
+    "check:setup": "node scripts/check-setup.mjs",
+    "submit:sample": "node scripts/submit-sample.mjs",
+    "inspect": "node scripts/inspect-submission.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

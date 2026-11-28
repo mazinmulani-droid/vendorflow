@@ -7,7 +7,7 @@ Deadline: **30 Nov 2026, 11:59 PM IST**
 | — | Planning & architecture | ✅ Done (29 Nov), approved |
 | 0 | Project setup & first deploy | ✅ Done (29 Nov) — live at https://vendorflow-lemon.vercel.app |
 | 1 | Validation engine + unit tests | ✅ Done (29 Nov) |
-| 2 | Data layer & intake API | ⬜ |
+| 2 | Data layer & intake API | ✅ Done (29 Nov), not yet pushed |
 | 3 | Pipeline runner & streaming run API | ⬜ |
 | 4 | Submission form & live run view (happy path E2E) | ⬜ |
 | 5 | Dashboard, run history, rules page | ⬜ |
@@ -105,8 +105,31 @@ Changes from the plan:
 For Phase 2:
 - The account fingerprint should be built from the bank code + account number, so a different branch IFSC cannot hide re-use.
 
+### 29 Nov 2026 — Phase 2: data layer and intake API
+Phase 1 was pushed to GitHub at the start of this phase.
+
+Done:
+- `lib/security/` (AES-256-GCM encryption, account fingerprint, masking).
+- `lib/db/` (all database and storage calls; conversion between rows and app objects).
+- `lib/intake/` (form reading with upload limits; saving with clean-up if a step fails).
+- `POST /api/submissions`, `GET /api/submissions`, `GET /api/submissions/:id`.
+- `npm run submit:sample` and `npm run inspect` helpers.
+
+Test results:
+- Vitest: 208 of 208 passed (16 files). ESLint: no problems. Production build: passed.
+- All demo scenarios give the same decision after being saved and read back (in-memory database).
+- Against the real Supabase project, through the local app: VF-00001 (HP) and VF-00002 (disguised file) saved; `inspect` passed every check (account encrypted, no plain number in any column, files stored, public file link refused, keyless database read refused).
+- Refused uploads (.docx, 3 MB file, 4.5 MB total, non-form body) created no rows.
+
+Problem found and fixed:
+- A 3 MB file was accepted by the local dev server. The server had been running since before Phase 1 and held an old copy of `lib/constants.js`, so the size limits were `undefined`. Restarting it fixed this. The size checks now also refuse files if a limit is ever missing (test added).
+
+Not done:
+- Phase 2 has not been tested on the live Vercel site (not pushed).
+- Test data left in Supabase: VF-00001 and VF-00002 (samples), VF-00003 and VF-00004 (blank, each with a 3 MB junk file from the problem above).
+
 ## Open decisions
-- None.
+- Delete the four test submissions now, or leave them for the Phase 6 reset.
 
 ## Known issues
 - The Browser pane could not copy to the system clipboard; the owner copied the Supabase key from Chrome.

@@ -4,7 +4,7 @@ A vendor submits company, tax, bank and document details. The server runs rule-b
 
 **Live demo: https://vendorflow-lemon.vercel.app**
 
-**Current state: Phase 1 complete.** The verification rules are built and tested. The web app cannot accept or process submissions yet. See [PROGRESS.md](PROGRESS.md).
+**Current state: Phase 2 complete.** Submissions and documents can be saved through the API, and the verification rules are built and tested. Running verification and the web form come next. See [PROGRESS.md](PROGRESS.md).
 
 Built with Next.js (App Router), React, JavaScript, Tailwind CSS and Supabase.
 
@@ -85,6 +85,8 @@ Every later `git push` redeploys automatically. If you change a variable in Verc
 | `npm run lint` | Code style and mistake checks |
 | `npm run build` | Production build (what Vercel runs) |
 | `npm run check:setup` | Checks settings, database tables and storage bucket |
+| `npm run submit:sample -- happy_path` | Sends a synthetic submission to the app running locally |
+| `npm run inspect -- VF-00001` | Shows how a submission is stored and checks it is protected |
 
 ## Folder guide
 

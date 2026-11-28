@@ -62,6 +62,11 @@ Changes from the plan:
 - The owner signed in to GitHub in the Browser pane. Created the private repository `mazinmulani-droid/vendorflow` and pushed `main`; verified the remote commit matches the local one. This replaces the "nothing is pushed yet" note above.
 - Next: Supabase (owner signs in), keys in `.env.local`, `npm run check:setup`, then Vercel.
 
+### 29 Nov 2026 — Supabase in progress
+- Free organization created. New project form filled: name `vendorflow`, region Mumbai (`ap-south-1`), automatic API grants off (the schema grants access explicitly), automatic RLS on. Waiting for the owner to set the database password and create the project.
+- Added `vercel.json` so server functions run in Mumbai (`bom1`), next to the database.
+- Supabase announced maintenance on 30 Nov, 18:30–20:30 (as shown in its dashboard). Do not plan the demo recording or final checks in that window.
+
 ## Open decisions
 - None.
 

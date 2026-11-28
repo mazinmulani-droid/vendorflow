@@ -59,11 +59,12 @@ node scripts/generate-samples.mjs # (Phase 6) regenerate synthetic sample docume
 - Restart `npm run dev` after changing shared files in `lib/`: a long-running server once kept an old `constants.js` and silently lost the upload limits.
 - API replies are built only through the view functions in `lib/db/submission-mapper.js`, so encrypted values and storage paths are never sent to the browser.
 - A run: `startRun()` then `executeRun()` in `lib/pipeline/run-pipeline.js`. Stream events are `run_started`, `stage_started`, `stage_finished`, `run_completed`, `run_error`. A stage is saved before it is reported.
+- Screens are client components that read our own API; run-following logic is in `lib/client/`. The plain-language rules for `/rules` are in `lib/rules-catalog.js` (a test compares it with the rules document).
 - Cache Components is deliberately off in `next.config.mjs`. API routes that read live data set `export const dynamic = "force-dynamic"`.
 - `lib/` files that scripts run with plain Node use relative imports with the `.js` extension; app code may use the `@/` alias.
 - **Pipeline code is pure where possible.** `lib/validation/*`, `lib/pipeline/{checks,decide,follow-up}.js` and `lib/pipeline/stages/*` must not import Supabase; database lookups are passed in as functions so tests can use an in-memory fake.
 - Check stages are listed in order in `lib/pipeline/stages/index.js`; demo data is in `lib/samples/scenarios.js` (fresh identifiers per build, so demos can be repeated). Every check returns `{ ruleId, label, severity, message, field?, fix? }` where severity is `PASS | INFO | REVIEW | FIX | BLOCK | SKIPPED`. Decision precedence lives only in `lib/pipeline/decide.js`.
-- **Rules change together:** code in `lib/validation`/`lib/pipeline`, `docs/DECISION_RULES.md`, the `/rules` page, tests, and `RULES_VERSION` in `lib/constants.js`.
+- **Rules change together:** code in `lib/validation`/`lib/pipeline`, `docs/DECISION_RULES.md`, `lib/rules-catalog.js`, tests, and `RULES_VERSION` in `lib/constants.js`.
 - In App Router pages and route handlers, `params` is a Promise — `const { id } = await params`. Check the installed Next.js version's docs (`node_modules/next/dist/docs` or nextjs.org) before using an API you are unsure of.
 
 ## Honesty rules (graded on these — never break them)

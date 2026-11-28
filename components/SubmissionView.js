@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { StatusBadge } from "@/components/Badge";
 import DocumentList from "@/components/DocumentList";
+import RunHistory from "@/components/RunHistory";
 import RunView from "@/components/RunView";
 import SubmittedDetails from "@/components/SubmittedDetails";
 import { followRun } from "@/lib/client/follow-run";
@@ -26,6 +27,7 @@ export default function SubmissionView({ id, autoRun }) {
   const [liveRun, setLiveRun] = useState(null); // the run happening in this window
   const [busy, setBusy] = useState(false);
   const [runError, setRunError] = useState("");
+  const [chosenRunId, setChosenRunId] = useState(null); // an earlier run picked from history
   const autoStarted = useRef(false);
 
   const load = useCallback(async () => {
@@ -44,6 +46,7 @@ export default function SubmissionView({ id, autoRun }) {
     async (previousRunNumber) => {
       setBusy(true);
       setRunError("");
+      setChosenRunId(null);
       try {
         await followRun({ submissionId: id, previousRunNumber, onUpdate: setLiveRun });
       } catch (error) {
@@ -92,7 +95,9 @@ export default function SubmissionView({ id, autoRun }) {
 
   const { submission, documents, runs } = data;
   const latest = runs[0];
-  const shown = liveRun ?? (latest ? fromSavedRun(latest) : null);
+  const chosen = runs.find((run) => run.id === chosenRunId);
+  const current = liveRun ?? (latest ? fromSavedRun(latest) : null);
+  const shown = chosen ? fromSavedRun(chosen) : current;
 
   return (
     <>
@@ -129,6 +134,11 @@ export default function SubmissionView({ id, autoRun }) {
 
       <div className="border-t border-frost">
         <div className="page-column py-12">
+          {chosen && chosen.id !== latest.id && (
+            <p className="mb-8 bg-periwinkle-wash p-4 text-body-sm">
+              You are looking at an earlier run. The status above comes from the latest one.
+            </p>
+          )}
           {shown ? (
             <RunView run={shown} />
           ) : (
@@ -136,6 +146,17 @@ export default function SubmissionView({ id, autoRun }) {
           )}
         </div>
       </div>
+
+      {runs.length > 0 && (
+        <section className="border-t border-frost">
+          <div className="page-column py-12">
+            <h2 className="text-heading-sm">Run history</h2>
+            <div className="mt-4">
+              <RunHistory runs={runs} shownId={shown?.id} onSelect={setChosenRunId} />
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="border-t border-frost">
         <div className="page-column py-12">

@@ -133,7 +133,18 @@ export function createFakeRepository({ failOn } = {}) {
 
     async listSubmissions() {
       maybeFail("list");
-      return [...submissions].reverse();
+      return [...submissions].reverse().map((s) => ({
+        ...s,
+        latest_run: runs.find((r) => r.id === s.latest_run_id) ?? null,
+      }));
+    },
+
+    async listRecentRuns(limit = 15) {
+      maybeFail("recentRuns");
+      return [...runs]
+        .reverse()
+        .slice(0, limit)
+        .map((r) => ({ ...r, submission: submissions.find((s) => s.id === r.submission_id) }));
     },
 
     async getSubmission(id) {

@@ -10,7 +10,7 @@ Deadline: **30 Nov 2026, 11:59 PM IST**
 | 2 | Data layer & intake API | ✅ Done (29 Nov) |
 | 3 | Pipeline runner & streaming run API | ✅ Done and tested on the live site (29 Nov) |
 | 4 | Submission form & live run view (happy path E2E) | ✅ Done (29 Nov) |
-| 5 | Dashboard, run history, rules page | ⬜ |
+| 5 | Dashboard, run history, rules page | ✅ Done (29 Nov) |
 | 6 | Edge cases, samples, seed, production acceptance | ⬜ (must-have line) |
 | 7 | Polish, README, demo video | ⬜ (cuttable) |
 
@@ -178,6 +178,19 @@ Test results:
 - Vitest: 279 of 279 passed (22 files). ESLint: no problems. Production build: passed.
 - Browser, local app, real Supabase: HP ran to Approved (VF-00016); document view link opened the PDF; E1 ran to Pending with exactly two numbered corrections (VF-00017).
 - 375 px width: no sideways scrolling on the form or submission page.
+
+### 29 Nov 2026 — Phase 5: dashboard, history, rules page
+Phase 4 was deployed first; the happy path ran to Approved on the live site (VF-00018) with no console errors.
+
+Done:
+- `/`: totals by outcome (click to filter), search, submissions with masked identifiers and next action, recent runs (`GET /api/runs`).
+- Run history on the submission page, with any earlier run viewable.
+- `/rules`: every rule in plain language, kept in step with the rules document by a test.
+- Removed the Phase 0 placeholder components.
+
+Test results:
+- Vitest: 286 of 286 passed (23 files). ESLint: no problems. Production build: passed.
+- Browser, local app: dashboard filter and search work; a re-run added run 3 and run 1 could still be opened; rules page lists all 33 rules; no sideways scrolling at 375 px on the rules page and dashboard; no full PAN visible on the dashboard.
 
 ## Open decisions
 - Delete the test submissions now, or leave them for the Phase 6 reset.

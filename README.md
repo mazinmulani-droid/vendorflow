@@ -4,7 +4,7 @@ A vendor submits company, tax, bank and document details. The server runs rule-b
 
 **Live demo: https://vendorflow-lemon.vercel.app**
 
-**Current state: Phase 4.** Submit a vendor on the web form and watch each verification stage run, then see the decision and the drafted vendor message. The dashboard and rules page come next. See [PROGRESS.md](PROGRESS.md).
+**Current state: Phase 5.** Submit a vendor, watch each verification stage run, and see the decision and drafted vendor message. The dashboard shows every submission and run, and the rules page explains the decisions. See [PROGRESS.md](PROGRESS.md).
 
 Built with Next.js (App Router), React, JavaScript, Tailwind CSS and Supabase.
 

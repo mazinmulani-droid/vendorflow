@@ -9,7 +9,7 @@ Deadline: **30 Nov 2026, 11:59 PM IST**
 | 1 | Validation engine + unit tests | ✅ Done (29 Nov) |
 | 2 | Data layer & intake API | ✅ Done (29 Nov) |
 | 3 | Pipeline runner & streaming run API | ✅ Done and tested on the live site (29 Nov) |
-| 4 | Submission form & live run view (happy path E2E) | ⬜ |
+| 4 | Submission form & live run view (happy path E2E) | ✅ Done (29 Nov) |
 | 5 | Dashboard, run history, rules page | ⬜ |
 | 6 | Edge cases, samples, seed, production acceptance | ⬜ (must-have line) |
 | 7 | Polish, README, demo video | ⬜ (cuttable) |
@@ -165,6 +165,19 @@ For Phase 4:
 - The run view must cope with lines arriving late or the connection dropping: reload the saved run from `GET /api/submissions/:id`.
 
 Test data: VF-00001 to VF-00015 (VF-00008 has many repeat runs from the timing tests).
+
+### 29 Nov 2026 — Phase 4: form and live run screen
+Done:
+- `/submit`: form (company, tax, bank, documents) with one-click demo scenarios and browser-side upload limits.
+- `/submissions/:id`: live nine-stage run, decision with reasons, vendor message draft, procurement notes, submitted details, documents.
+- `GET /api/documents/:id/url`: 60-second view links.
+- If the live stream stalls or drops, the screen reads the saved run instead (`lib/client/follow-run.js`).
+- Sample documents are now readable one-page PDFs marked as synthetic.
+
+Test results:
+- Vitest: 279 of 279 passed (22 files). ESLint: no problems. Production build: passed.
+- Browser, local app, real Supabase: HP ran to Approved (VF-00016); document view link opened the PDF; E1 ran to Pending with exactly two numbered corrections (VF-00017).
+- 375 px width: no sideways scrolling on the form or submission page.
 
 ## Open decisions
 - Delete the test submissions now, or leave them for the Phase 6 reset.

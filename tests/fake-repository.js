@@ -56,6 +56,17 @@ export function createFakeRepository({ failOn } = {}) {
         }));
     },
 
+    async getDocument(id) {
+      maybeFail("getDocument");
+      return documents.find((d) => d.id === id) ?? null;
+    },
+
+    async createSignedUrl(path, seconds, downloadName) {
+      maybeFail("createSignedUrl");
+      const download = downloadName ? `&download=${downloadName}` : "";
+      return `https://storage.test/${path}?expires=${seconds}${download}`;
+    },
+
     async listRuns(submissionId) {
       return runs
         .filter((run) => run.submission_id === submissionId)
@@ -142,6 +153,6 @@ export function scenarioFormData(key, serial = 1234, changes = {}) {
 
   formData.set("scenarioKey", key);
   for (const [name, value] of Object.entries(fields)) formData.set(name, String(value));
-  for (const document of documents) formData.set(document.docType, sampleFile(document));
+  for (const document of documents) formData.set(document.docType, sampleFile(document, fields));
   return formData;
 }

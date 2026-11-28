@@ -15,7 +15,7 @@ const { documents, ...fields } = buildScenario(key);
 const formData = new FormData();
 formData.set("scenarioKey", key);
 for (const [name, value] of Object.entries(fields)) formData.set(name, String(value));
-for (const document of documents) formData.set(document.docType, sampleFile(document));
+for (const document of documents) formData.set(document.docType, sampleFile(document, fields));
 
 const response = await fetch(`${baseUrl}/api/submissions`, { method: "POST", body: formData });
 console.log(response.status, await response.text());

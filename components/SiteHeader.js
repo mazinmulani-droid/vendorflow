@@ -14,7 +14,7 @@ export default function SiteHeader() {
             <NavLink href="/">Dashboard</NavLink>
           </nav>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Link href="/rules" className="btn-ghost">
             Decision rules
           </Link>

@@ -54,7 +54,8 @@ async function scenario(key) {
   const created = await submit(form, key);
   const { run, events, arrivals } = await verify(created.id);
   const detailText = await (await api(`/api/submissions/${created.id}`)).text();
-  const checks = run.stages.flatMap((stage) => stage.checks);
+  // The decision stage repeats the deciding results, so it is left out here.
+  const checks = run.stages.filter((s) => s.key !== "decision").flatMap((s) => s.checks);
   return {
     form, created, run, events, arrivals, checks, detailText,
     detail: JSON.parse(detailText),

@@ -4,7 +4,7 @@ A vendor submits company, tax, bank and document details. The server runs rule-b
 
 **Live demo: https://vendorflow-lemon.vercel.app**
 
-**Current state: Phase 5.** Submit a vendor, watch each verification stage run, and see the decision and drafted vendor message. The dashboard shows every submission and run, and the rules page explains the decisions. See [PROGRESS.md](PROGRESS.md).
+**Current state: build complete (Phases 0–6).** Submit a vendor, watch each verification stage run, and see the decision and drafted vendor message. The dashboard shows every submission and run, and the rules page explains the decisions. Tested on the live site: [docs/ACCEPTANCE_TESTS.md](docs/ACCEPTANCE_TESTS.md). See [PROGRESS.md](PROGRESS.md).
 
 Built with Next.js (App Router), React, JavaScript, Tailwind CSS and Supabase.
 
@@ -87,6 +87,9 @@ Every later `git push` redeploys automatically. If you change a variable in Verc
 | `npm run check:setup` | Checks settings, database tables and storage bucket |
 | `npm run submit:sample -- happy_path` | Sends a synthetic submission to the app running locally |
 | `npm run verify -- VF-00001` | Runs verification and prints each stage as it arrives |
+| `npm run seed -- <address>` | Makes sure the baseline vendor for scenarios E3 and E6 exists |
+| `npm run acceptance -- <address>` | Runs the acceptance tests (creates synthetic submissions) |
+| `npm run samples` | Recreates the sample documents in `public/samples/` |
 | `npm run inspect -- VF-00001` | Shows how a submission is stored and checks it is protected |
 
 ## Folder guide

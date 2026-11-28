@@ -11,8 +11,8 @@ Deadline: **30 Nov 2026, 11:59 PM IST**
 | 3 | Pipeline runner & streaming run API | ✅ Done and tested on the live site (29 Nov) |
 | 4 | Submission form & live run view (happy path E2E) | ✅ Done (29 Nov) |
 | 5 | Dashboard, run history, rules page | ✅ Done (29 Nov) |
-| 6 | Edge cases, samples, seed, production acceptance | 🟨 In progress |
-| 7 | Polish, README, demo video | ⬜ (cuttable) |
+| 6 | Edge cases, samples, seed, production acceptance | ✅ Done (29 Nov) — **build complete** |
+| 7 | Polish, README, demo video | ⬜ (polish is optional; the video and submission are required) |
 
 ## Phase 0 exit checklist
 
@@ -192,8 +192,27 @@ Test results:
 - Vitest: 286 of 286 passed (23 files). ESLint: no problems. Production build: passed.
 - Browser, local app: dashboard filter and search work; a re-run added run 3 and run 1 could still be opened; rules page lists all 33 rules; no sideways scrolling at 375 px on the rules page and dashboard; no full PAN visible on the dashboard.
 
+### 29 Nov 2026 — Phase 6: demo data and live acceptance
+Done:
+- `public/samples/` documents (including the disguised file), `npm run samples`.
+- `npm run seed` ensures the approved baseline vendor exists; `--reset --yes-delete-everything` clears all data (not run; tested only on a stand-in).
+- A warning on the form if E3 or E6 is loaded while the baseline is missing.
+- `npm run acceptance` runs the acceptance tests against any address.
+
+Test results:
+- Vitest: 292 of 292 passed (24 files). ESLint: no problems. Production build: passed.
+- Live acceptance script: 36 of 36 passed (first run had 5 false failures from a script bug, since fixed).
+- All eight scenarios submitted through the live form gave the expected decision.
+- Anonymous database role: permission denied. 375 px: no sideways scrolling.
+- Fixed: header buttons overflowed by a few pixels on windows narrower than any phone.
+
+Before recording the demo:
+- The database is full of test submissions. Reset it (needs the owner's go-ahead):
+  `npm run seed -- https://vendorflow-lemon.vercel.app --reset --yes-delete-everything`
+- Avoid 30 Nov 18:30–20:30 (Supabase maintenance).
+
 ## Open decisions
-- Delete the test submissions now, or leave them for the Phase 6 reset.
+- Reset the demo data now? (Permanently deletes all test submissions and files.)
 
 ## Known issues
 - The Browser pane could not copy to the system clipboard; the owner copied the Supabase key from Chrome.

@@ -38,8 +38,10 @@ npm run check:setup               # settings, tables and bucket (needs .env.loca
 npm run submit:sample -- happy_path   # POST a synthetic submission to localhost:3000
 npm run inspect -- VF-00001           # show and verify how a submission is stored
 npm run verify -- VF-00001            # run verification, print streamed stages
-node scripts/seed-demo.mjs        # (Phase 6) load baseline demo vendors
-node scripts/generate-samples.mjs # (Phase 6) regenerate synthetic sample documents
+npm run seed -- <address>         # ensure the approved baseline vendor exists
+npm run seed -- <address> --reset --yes-delete-everything   # DESTRUCTIVE: ask the owner first
+npm run acceptance -- <address>   # live acceptance tests (creates test data)
+npm run samples                   # regenerate public/samples documents
 ```
 
 ## Design rules (from `design.md`, chosen by the owner)

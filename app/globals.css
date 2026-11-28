@@ -1,0 +1,167 @@
+/*
+ * Global styles. Every colour, font size and radius here comes from design.md.
+ * Change the look by editing the tokens below, not individual pages.
+ */
+@import "tailwindcss";
+
+@theme {
+  /* Remove Tailwind's default palette, shadows, radii and weights so only
+     values allowed by design.md can be used (e.g. no stray green or bold). */
+  --color-*: initial;
+  --shadow-*: initial;
+  --radius-*: initial;
+  --font-weight-*: initial;
+
+  /* Colours */
+  --color-indigo-ink: #533afd;
+  --color-indigo-hover: #7389ff;
+  --color-midnight-ink: #061b31;
+  --color-slate: #64748d;
+  --color-steel: #50617a;
+  --color-smoke: #839bc8;
+  --color-pure-white: #ffffff;
+  --color-mist: #f8fafd;
+  --color-frost: #e5edf5;
+  --color-lavender-border: #b9b9f9;
+  --color-lilac-border: #d6d9fc;
+  --color-periwinkle-wash: #e8e9ff;
+  --color-deep-violet: #182659;
+  --color-amethyst-edge: #7f71e6;
+
+  /* Radius: 4px everywhere; 9999px only for tags */
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-tags: 9999px;
+
+  /* Weights: 300 for text, 400 for small UI text, 600 for the wordmark only */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-wordmark: 600;
+
+  /* Type scale: size, line height and letter spacing travel together */
+  --text-caption: 12px;
+  --text-caption--line-height: 1.45;
+  --text-caption--letter-spacing: -0.12px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1.4;
+  --text-body-sm--letter-spacing: -0.14px;
+  --text-body: 16px;
+  --text-body--line-height: 1.4;
+  --text-body--letter-spacing: -0.16px;
+  --text-body-lg: 20px;
+  --text-body-lg--line-height: 1.4;
+  --text-body-lg--letter-spacing: -0.2px;
+  --text-subheading: 22px;
+  --text-subheading--line-height: 1.4;
+  --text-subheading--letter-spacing: -0.22px;
+  --text-heading-sm: 26px;
+  --text-heading-sm--line-height: 1.12;
+  --text-heading-sm--letter-spacing: -0.26px;
+  --text-heading: 32px;
+  --text-heading--line-height: 1.1;
+  --text-heading--letter-spacing: -0.64px;
+  --text-heading-lg: 48px;
+  --text-heading-lg--line-height: 1.03;
+  --text-heading-lg--letter-spacing: -0.96px;
+  --text-display: 56px;
+  --text-display--line-height: 1.03;
+  --text-display--letter-spacing: -1.4px;
+
+  /* Layout. Note: spacing utilities keep Tailwind's 4px steps,
+     so p-2 = 8px, p-4 = 16px, p-8 = 32px, py-24 = 96px. */
+  --container-page: 1320px;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-pure-white);
+    color: var(--color-midnight-ink);
+    font-weight: 300;
+    font-feature-settings: "ss01" on, "tnum" on;
+  }
+
+  b,
+  strong,
+  th {
+    font-weight: 400;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-indigo-ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Centred content column, max 1320px */
+  .page-column {
+    width: 100%;
+    max-width: var(--container-page);
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .page-column {
+      padding-inline: 32px;
+    }
+  }
+
+  /* Small uppercase label above a section heading */
+  .section-label {
+    font-size: 12px;
+    line-height: 1.45;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--color-slate);
+  }
+
+  /* Buttons: filled primary, ghost secondary. No shadows. */
+  .btn-primary,
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    padding: 14.5px 24px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.14px;
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: var(--color-indigo-ink);
+    color: var(--color-pure-white);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-indigo-hover);
+  }
+
+  .btn-ghost {
+    border-color: var(--color-lavender-border);
+    color: var(--color-indigo-ink);
+  }
+
+  .btn-ghost:hover {
+    background: var(--color-frost);
+  }
+
+  /* Pill-shaped tag */
+  .tag {
+    display: inline-block;
+    border-radius: var(--radius-tags);
+    background: var(--color-periwinkle-wash);
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--color-midnight-ink);
+  }
+}

@@ -1,0 +1,60 @@
+# VendorFlow — Progress
+
+Deadline: **30 Nov 2026, 11:59 PM IST**
+
+| Phase | Name | Status |
+|---|---|---|
+| — | Planning & architecture | ✅ Done (29 Nov), approved |
+| 0 | Project setup & first deploy | 🟨 Local part done and tested. Waiting on Supabase, GitHub and Vercel setup |
+| 1 | Validation engine + unit tests | ⬜ |
+| 2 | Data layer & intake API | ⬜ |
+| 3 | Pipeline runner & streaming run API | ⬜ |
+| 4 | Submission form & live run view (happy path E2E) | ⬜ |
+| 5 | Dashboard, run history, rules page | ⬜ |
+| 6 | Edge cases, samples, seed, production acceptance | ⬜ (must-have line) |
+| 7 | Polish, README, demo video | ⬜ (cuttable) |
+
+## Phase 0 exit checklist
+
+- [x] Next.js app (App Router, JavaScript, Tailwind) runs locally
+- [x] `npm test`, `npm run lint`, `npm run build` pass
+- [x] `supabase/schema.sql` runs cleanly (twice) on a temporary local Postgres
+- [x] Local Git repository with first commit
+- [ ] Supabase project created and `schema.sql` run (owner)
+- [ ] `.env.local` filled in and `npm run check:setup` passes (owner)
+- [ ] GitHub repository created and code pushed (owner)
+- [ ] Vercel deployment loads and shows Database "Ready" (owner)
+
+Phase 1 starts after the unticked items are done, or if the owner chooses to do them in parallel.
+
+## Log
+
+### 29 Nov 2026 — Planning
+- Read the full Candidate Guide (7 pages) and mapped every requirement (PROJECT_PLAN.md §1).
+- Created plan, rules, acceptance tests, database schema, CLAUDE.md.
+
+### 29 Nov 2026 — Phase 0 (local part)
+Done:
+- Scaffolded Next.js 16.4.6, React 19, Tailwind 4; added Supabase client and Vitest.
+- Added the owner's `design.md` and applied it to a shell: header, footer, home page, two honest "not built yet" pages.
+- Added `GET /api/health`, `npm run check:setup`, `.env.example`, README setup steps.
+- Made `schema.sql` safe to re-run and added explicit table grants for the server role.
+
+Test results:
+- Vitest: 13 of 13 passed (3 files). ESLint: no problems. Production build: passed.
+- Schema on temporary Postgres (PGlite, with stand-ins for Supabase roles and storage): both runs OK, server role can write, anonymous read blocked, bucket private.
+- `check:setup` against a local stand-in: passes when everything exists, names a missing table, and fails clearly with no `.env.local`.
+- Browser (local dev): home page loads, health shows "Not configured", links work, no console errors, no sideways scroll at 375px.
+
+Changes from the plan:
+- `NEXT_PUBLIC_SUPABASE_URL` renamed to `SUPABASE_URL` (only the server uses it).
+- The template's Cache Components option is switched off to keep data loading simple.
+- `lib/supabase/server.js` was created now (planned for Phase 2) because the health check needs it.
+- Status colours: `design.md` forbids green/red, so outcomes will use labels, icons and indigo/navy tints.
+
+## Open decisions
+- None.
+
+## Known issues
+- Not yet tested against a real Supabase project or on Vercel.
+- `npm install` warns that ESLint 9 (chosen by the Next.js template) is no longer supported. No effect on the app.

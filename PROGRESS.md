@@ -22,7 +22,7 @@ Deadline: **30 Nov 2026, 11:59 PM IST**
 - [x] Local Git repository with first commit
 - [ ] Supabase project created and `schema.sql` run (owner)
 - [ ] `.env.local` filled in and `npm run check:setup` passes (owner)
-- [ ] GitHub repository created and code pushed (owner)
+- [x] Private GitHub repository `mazinmulani-droid/vendorflow` created and code pushed
 - [ ] Vercel deployment loads and shows Database "Ready" (owner)
 
 Phase 1 starts after the unticked items are done, or if the owner chooses to do them in parallel.
@@ -57,6 +57,10 @@ Changes from the plan:
 - The GitHub connector in Claude is signed in as a different account (`jay-sanajay`), so it is not used.
 - `.env.local` created with random `ENCRYPTION_KEY` and `FINGERPRINT_SECRET`. `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are still empty (owner adds them).
 - The built-in browser is not signed in to GitHub, Supabase or Vercel. The owner signs in; then the repository, Supabase project, schema and deployment can be done.
+
+### 29 Nov 2026 — GitHub done
+- The owner signed in to GitHub in the Browser pane. Created the private repository `mazinmulani-droid/vendorflow` and pushed `main`; verified the remote commit matches the local one. This replaces the "nothing is pushed yet" note above.
+- Next: Supabase (owner signs in), keys in `.env.local`, `npm run check:setup`, then Vercel.
 
 ## Open decisions
 - None.

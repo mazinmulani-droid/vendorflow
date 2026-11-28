@@ -168,10 +168,13 @@ vendorflow/
 │   │   ├── name-match.js       normaliseName, nameSimilarity
 │   │   └── documents.js        detectFileType (magic bytes), requiredDocuments(submission)
 │   ├── pipeline/
-│   │   ├── stages.js           one function per stage → returns { status, checks[] }
+│   │   ├── checks.js           shape of one check result + stage status
+│   │   ├── stages/             one file per checking stage (intake, formats, consistency,
+│   │   │                       bank-name, duplicates, documents, external)
 │   │   ├── decide.js           applies decision rules to all checks
 │   │   ├── follow-up.js        builds vendor email + reviewer notes
 │   │   └── run-pipeline.js     runs stages in order, saves results, emits progress events
+│   ├── samples/scenarios.js    synthetic demo submissions with fresh identifiers
 │   └── db/repository.js        every database read/write in one place
 ├── tests/                      Vitest: identifiers, name match, decision rules, scenario tests
 ├── public/samples/             synthetic PDFs/images + one disguised file for edge case E5
@@ -226,7 +229,7 @@ Each phase ends with: run tests → fix errors → update `PROGRESS.md` → git 
 - **Exit:** a submission with files lands correctly in Postgres + Storage.
 
 ### Phase 3 — Pipeline runner & streaming run API (~2.5 h)
-- `stages.js`, `run-pipeline.js`, `POST /api/submissions/[id]/runs` (NDJSON stream), status updates, error handling (a failed stage marks the run `error`, never a fake pass).
+- `run-pipeline.js` (the check stages were built in Phase 1), `POST /api/submissions/[id]/runs` (NDJSON stream), status updates, error handling (a failed stage marks the run `error`, never a fake pass).
 - **Tests:** scenario tests — every HP/E1–E6 fixture runs through the full pipeline with an in-memory repository and produces the expected decision and deciding rules.
 - **Exit:** `curl` shows stage lines arriving one by one; DB has `runs` + `run_stages` rows.
 

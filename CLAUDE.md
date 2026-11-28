@@ -55,8 +55,8 @@ node scripts/generate-samples.mjs # (Phase 6) regenerate synthetic sample docume
 - **All database/storage access is server-side**, via `lib/db/repository.js` using the service-role client in `lib/supabase/server.js`. Never import these from a client component. Never expose `SUPABASE_SERVICE_ROLE_KEY` or `ENCRYPTION_KEY` to the browser (no `NEXT_PUBLIC_` prefix).
 - Cache Components is deliberately off in `next.config.mjs`. API routes that read live data set `export const dynamic = "force-dynamic"`.
 - `lib/` files that scripts run with plain Node use relative imports with the `.js` extension; app code may use the `@/` alias.
-- **Pipeline code is pure where possible.** `lib/validation/*` and `lib/pipeline/{stages,decide,follow-up}.js` must not import Supabase; database lookups are passed in as functions so tests can use an in-memory fake.
-- Every check returns `{ ruleId, label, severity, message, field?, fix? }` where severity is `PASS | INFO | REVIEW | FIX | BLOCK | SKIPPED`. Decision precedence lives only in `lib/pipeline/decide.js`.
+- **Pipeline code is pure where possible.** `lib/validation/*`, `lib/pipeline/{checks,decide,follow-up}.js` and `lib/pipeline/stages/*` must not import Supabase; database lookups are passed in as functions so tests can use an in-memory fake.
+- Check stages are listed in order in `lib/pipeline/stages/index.js`; demo data is in `lib/samples/scenarios.js` (fresh identifiers per build, so demos can be repeated). Every check returns `{ ruleId, label, severity, message, field?, fix? }` where severity is `PASS | INFO | REVIEW | FIX | BLOCK | SKIPPED`. Decision precedence lives only in `lib/pipeline/decide.js`.
 - **Rules change together:** code in `lib/validation`/`lib/pipeline`, `docs/DECISION_RULES.md`, the `/rules` page, tests, and `RULES_VERSION` in `lib/constants.js`.
 - In App Router pages and route handlers, `params` is a Promise — `const { id } = await params`. Check the installed Next.js version's docs (`node_modules/next/dist/docs` or nextjs.org) before using an API you are unsure of.
 

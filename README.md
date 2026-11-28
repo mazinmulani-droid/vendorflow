@@ -4,7 +4,7 @@ A vendor submits company, tax, bank and document details. The server runs rule-b
 
 **Live demo: https://vendorflow-lemon.vercel.app**
 
-**Current state: Phase 0 (project setup) complete.** The app shell and a health check API run. Submissions are not processed yet. See [PROGRESS.md](PROGRESS.md).
+**Current state: Phase 1 complete.** The verification rules are built and tested. The web app cannot accept or process submissions yet. See [PROGRESS.md](PROGRESS.md).
 
 Built with Next.js (App Router), React, JavaScript, Tailwind CSS and Supabase.
 
@@ -92,7 +92,7 @@ Every later `git push` redeploys automatically. If you change a variable in Verc
 |---|---|
 | `app/` | Pages (`page.js`) and API endpoints (`app/api/.../route.js`) |
 | `components/` | Reusable pieces of the user interface |
-| `lib/` | Logic: constants, settings checks, Supabase connection, and later the verification rules |
+| `lib/` | Logic: verification rules (`validation/`, `pipeline/`), demo data (`samples/`), Supabase connection |
 | `scripts/` | Command-line helpers |
 | `tests/` | Automated tests |
 | `supabase/` | Database definition |

@@ -6,7 +6,7 @@ Deadline: **30 Nov 2026, 11:59 PM IST**
 |---|---|---|
 | — | Planning & architecture | ✅ Done (29 Nov), approved |
 | 0 | Project setup & first deploy | ✅ Done (29 Nov) — live at https://vendorflow-lemon.vercel.app |
-| 1 | Validation engine + unit tests | ⬜ |
+| 1 | Validation engine + unit tests | ✅ Done (29 Nov) |
 | 2 | Data layer & intake API | ⬜ |
 | 3 | Pipeline runner & streaming run API | ⬜ |
 | 4 | Submission form & live run view (happy path E2E) | ⬜ |
@@ -78,6 +78,32 @@ Changes from the plan:
 - Live checks: `/`, `/submit`, `/rules`, `/api/health` return 200; unknown path 404; `POST /api/health` 405; health says `database: "ready"`; functions run in `bom1` (Mumbai).
 - Browser: home page shows "Ready", no console errors, no sideways scroll at 375px.
 - Scanned 9 public JavaScript/CSS files and the home page: no secret keys or secret setting names found.
+
+### 29 Nov 2026 — Phase 1: validation engine
+Done:
+- `lib/validation/` (reference tables, identifier formats and GSTIN check digit, input tidying, name similarity, file-type detection).
+- `lib/pipeline/` (check shape, one file per checking stage 1–7, `decide.js`, `follow-up.js`).
+- `lib/samples/scenarios.js`: HP and E1–E6 with fresh synthetic identifiers on every build.
+
+Test results:
+- Vitest: 160 of 160 passed (12 files). ESLint: no problems. Production build: passed.
+- Every rule ID in `docs/DECISION_RULES.md` matches the code (`tests/rules-sync.test.js`).
+- All scenarios give the expected decision for several serial numbers.
+- GSTIN check digit agrees with a separate implementation and a widely published sample.
+- Nine deliberately broken rules in a scratch copy were each caught by the tests.
+
+Found and fixed during testing:
+- An empty form crashed the decision step instead of returning Pending.
+- Email, phone and pincode messages began with a lower-case "it".
+
+Changes from the plan:
+- The check stages were built now (planned for Phase 3) so that every rule could be tested. One file per stage instead of one `stages.js`.
+- New rule R-REQ-04: a GSTIN entered by a vendor who says they are unregistered is queried (otherwise it skipped all GSTIN checks).
+- R-XF-05 reports an unknown bank code as SKIPPED rather than INFO.
+- External checks have IDs R-EXT-01..03.
+
+For Phase 2:
+- The account fingerprint should be built from the bank code + account number, so a different branch IFSC cannot hide re-use.
 
 ## Open decisions
 - None.

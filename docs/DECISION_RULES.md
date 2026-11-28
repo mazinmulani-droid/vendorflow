@@ -26,6 +26,8 @@ Every check produces one result with a **severity**:
 
 The decision card shows which rule(s) decided the outcome (the BLOCK rules for a rejection, the FIX/REVIEW rules for pending).
 
+**Safety rule:** a decision is refused (error) if there are no check results or a severity is unrecognised, and **Approved** is refused unless at least one check actually passed.
+
 **A check that cannot run is never a pass.** If a field needed by a check is missing, that check is recorded as `skipped` with the reason, and the missing field is already caught as `FIX` by Stage 1. If code throws an error, the run is marked `error` and no decision is produced.
 
 ## 2. Local checks vs external verification
@@ -65,6 +67,7 @@ Stage 7 lists the external checks as **skipped — not integrated**. "Approved" 
 | R-REQ-01 | Every required field is present and non-blank | FIX | "Please provide: {missing fields}." |
 | R-REQ-02 | If GST registered = yes, GSTIN is provided | FIX | "You indicated you're GST registered — please provide your GSTIN." |
 | R-REQ-03 | Account number and confirmation match | FIX | "The two bank account numbers you entered don't match. Please re-enter." |
+| R-REQ-04 | If GST registered = no, no GSTIN is entered | FIX | "You entered a GSTIN but marked yourself as not GST registered. Please confirm which is correct." |
 
 ### Stage 2 — Identifier formats
 
@@ -89,7 +92,7 @@ Inputs are trimmed and upper-cased before identifier checks (`aapca1234k ` → `
 | R-XF-02 | PAN 4th character matches declared entity type (C → private/public limited; F → LLP/partnership; P → sole proprietorship; H → HUF; T → trust) | FIX | Common honest mistake: a director's personal PAN entered for a company. |
 | R-XF-03 | PAN 5th character equals first letter of the legal name (ignoring "The", "M/s"); for sole proprietors, first letter of the proprietor's surname | REVIEW | Real-world convention with exceptions, so a human checks rather than auto-reject. |
 | R-XF-04 | GSTIN state code equals the declared state's code | FIX | Multi-state businesses have a GSTIN per state; ask for the one matching the billing address. |
-| R-XF-05 | IFSC bank code (first 4 letters) matches the declared bank name, using the local reference table | FIX on mismatch; INFO "not in local table — not checked" if code unknown | We only claim what our table can support. |
+| R-XF-05 | IFSC bank code (first 4 letters) matches the declared bank name, using the local reference table | FIX on mismatch; SKIPPED "not in local table — not checked" if code unknown | We only claim what our table can support. |
 | R-XF-06 | Pincode first digit is consistent with the declared state's postal region | REVIEW | Cheap signal of a wrong address; not conclusive. |
 
 ### Stage 4 — Bank account name match
@@ -125,7 +128,13 @@ Compared against *other* submissions only.
 
 ### Stage 7 — External verification
 
-Always `skipped`, listing: PAN verification, GSTIN status lookup, bank penny-drop. Never affects the decision and never shown as passed.
+Always `skipped`. Never affects the decision and never shown as passed.
+
+| ID | Check | Result |
+|---|---|---|
+| R-EXT-01 | PAN verification (Protean/NSDL) | SKIPPED — not integrated |
+| R-EXT-02 | GSTIN status lookup (GST network) | SKIPPED — not integrated |
+| R-EXT-03 | Bank account verification (penny-drop) | SKIPPED — not integrated |
 
 ### Stage 8 — Decision
 
@@ -139,7 +148,8 @@ Applies §1 precedence. Saves `decision`, `next_action`, `decision_summary`, and
 | Pending — vendor | Numbered list: one item per FIX check, using its fix text; reference code; reply instructions | REVIEW items |
 | Pending — procurement | "We're reviewing your submission" holding message | REVIEW items with details |
 | Rejected — identity contradiction (R-XF-01) | States the GSTIN doesn't correspond to the PAN provided; invites a new, corrected application | full detail |
-| Rejected — fraud signal (R-DUP-02) or duplicate (R-DUP-01) | Deliberately generic: "we were unable to complete verification of the details provided; contact procurement" (R-DUP-01 may cite the existing reference) | full detail, including the other submission's reference |
+| Rejected — fraud signal (R-DUP-02) | Deliberately generic: "we were unable to complete verification of the details provided". Used whenever R-DUP-02 is among the blocking rules | full detail, including the other submission's reference |
+| Rejected — duplicate only (R-DUP-01) | Says a vendor with this PAN is already registered and cites that reference (if R-XF-01 also blocks, the R-XF-01 message is used) | full detail |
 
 Messages are drafts shown in the app with a copy button. Nothing is emailed.
 

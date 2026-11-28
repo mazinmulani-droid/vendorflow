@@ -89,7 +89,7 @@ DEMO_STAGE_DELAY_MS=500          # visible pacing between stages; 0 to disable
 1. Work only on the current phase in `PROJECT_PLAN.md` §10. Don't build ahead.
 2. Write/extend tests alongside the code. Run `npm test` and `npm run build`; fix every failure.
 3. Update `PROGRESS.md` (done, test results, known issues, next).
-4. Commit with a clear message (`Phase N: …`). Don't push or deploy without the owner's go-ahead unless the phase says to.
+4. Commit with a clear message (`Phase N: …`). Don't push or deploy without the owner's go-ahead unless the phase says to. **A push to `main` deploys to production** (https://vendorflow-lemon.vercel.app), so run tests and the build first.
 5. Summarise what was completed, explain new files simply, and say what's next.
 
 Prefer a complete working app over extra features. If time runs short, cut Phase 7 items first.

@@ -2,7 +2,9 @@
 
 A vendor submits company, tax, bank and document details. The server runs rule-based checks stage by stage and returns **Approved**, **Pending** or **Rejected** with the reasons.
 
-**Current state: Phase 0 (project setup).** The app shell and a health check API run. Submissions are not processed yet. See [PROGRESS.md](PROGRESS.md).
+**Live demo: https://vendorflow-lemon.vercel.app**
+
+**Current state: Phase 0 (project setup) complete.** The app shell and a health check API run. Submissions are not processed yet. See [PROGRESS.md](PROGRESS.md).
 
 Built with Next.js (App Router), React, JavaScript, Tailwind CSS and Supabase.
 

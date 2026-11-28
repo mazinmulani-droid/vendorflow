@@ -5,7 +5,7 @@ Deadline: **30 Nov 2026, 11:59 PM IST**
 | Phase | Name | Status |
 |---|---|---|
 | — | Planning & architecture | ✅ Done (29 Nov), approved |
-| 0 | Project setup & first deploy | 🟨 Local part done and tested. Waiting on Supabase, GitHub and Vercel setup |
+| 0 | Project setup & first deploy | ✅ Done (29 Nov) — live at https://vendorflow-lemon.vercel.app |
 | 1 | Validation engine + unit tests | ⬜ |
 | 2 | Data layer & intake API | ⬜ |
 | 3 | Pipeline runner & streaming run API | ⬜ |
@@ -23,9 +23,9 @@ Deadline: **30 Nov 2026, 11:59 PM IST**
 - [x] Supabase project created and `schema.sql` run
 - [x] `.env.local` filled in and `npm run check:setup` passes
 - [x] Private GitHub repository `mazinmulani-droid/vendorflow` created and code pushed
-- [ ] Vercel deployment loads and shows Database "Ready" (owner)
+- [x] Vercel deployment loads and shows Database "Ready"
 
-Phase 1 starts after the unticked items are done, or if the owner chooses to do them in parallel.
+All Phase 0 items are complete. Phase 1 starts when the owner approves it.
 
 ## Log
 
@@ -73,10 +73,15 @@ Changes from the plan:
 - Local app: `/api/health` returns `database: "ready"` and the home page shows "Ready"; no console errors.
 - Next: Vercel deployment.
 
+### 29 Nov 2026 — Deployed; Phase 0 complete
+- Vercel project `vendorflow` (team `manish`, Hobby) imports the private GitHub repository. Every push to `main` now deploys to production.
+- Live checks: `/`, `/submit`, `/rules`, `/api/health` return 200; unknown path 404; `POST /api/health` 405; health says `database: "ready"`; functions run in `bom1` (Mumbai).
+- Browser: home page shows "Ready", no console errors, no sideways scroll at 375px.
+- Scanned 9 public JavaScript/CSS files and the home page: no secret keys or secret setting names found.
+
 ## Open decisions
 - None.
 
 ## Known issues
-- Not yet tested on Vercel.
 - The Browser pane could not copy to the system clipboard; the owner copied the Supabase key from Chrome.
 - `npm install` warns that ESLint 9 (chosen by the Next.js template) is no longer supported. No effect on the app.

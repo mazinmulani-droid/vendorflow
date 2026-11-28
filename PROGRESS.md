@@ -11,7 +11,7 @@ Deadline: **30 Nov 2026, 11:59 PM IST**
 | 3 | Pipeline runner & streaming run API | ✅ Done and tested on the live site (29 Nov) |
 | 4 | Submission form & live run view (happy path E2E) | ✅ Done (29 Nov) |
 | 5 | Dashboard, run history, rules page | ✅ Done (29 Nov) |
-| 6 | Edge cases, samples, seed, production acceptance | ⬜ (must-have line) |
+| 6 | Edge cases, samples, seed, production acceptance | 🟨 In progress |
 | 7 | Polish, README, demo video | ⬜ (cuttable) |
 
 ## Phase 0 exit checklist

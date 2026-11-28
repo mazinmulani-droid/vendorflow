@@ -174,7 +174,23 @@ export default function VendorForm() {
             Documents
           </h2>
           <p className="mt-2 text-body-sm">
-            PDF, PNG or JPEG. Up to 2 MB each and 4 MB in total.
+            PDF, PNG or JPEG. Up to 2 MB each and 4 MB in total. To try uploading by hand, download a{" "}
+            <a href="/samples/pan_card.pdf" download className="text-indigo-ink underline">
+              sample PAN card
+            </a>
+            ,{" "}
+            <a href="/samples/cancelled_cheque.pdf" download className="text-indigo-ink underline">
+              cheque
+            </a>
+            ,{" "}
+            <a href="/samples/gst_certificate.pdf" download className="text-indigo-ink underline">
+              GST certificate
+            </a>{" "}
+            or a{" "}
+            <a href="/samples/disguised_cheque.pdf" download className="text-indigo-ink underline">
+              disguised file
+            </a>
+            .
           </p>
           <div className="mt-6 max-w-4xl">
             {Object.entries(DOCUMENT_TYPES).map(([docType, label]) => (

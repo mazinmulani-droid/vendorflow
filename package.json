@@ -12,7 +12,10 @@
     "check:setup": "node scripts/check-setup.mjs",
     "submit:sample": "node scripts/submit-sample.mjs",
     "inspect": "node scripts/inspect-submission.mjs",
-    "verify": "node scripts/verify-submission.mjs"
+    "verify": "node scripts/verify-submission.mjs",
+    "samples": "node scripts/generate-samples.mjs",
+    "seed": "node scripts/seed-demo.mjs",
+    "acceptance": "node scripts/acceptance.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

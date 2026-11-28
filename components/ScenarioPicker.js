@@ -1,9 +1,12 @@
 // One-click demo submissions with synthetic data, for the happy path and each
 // edge case. They only fill in the form: nothing is sent until you submit it.
 import { StatusBadge } from "@/components/Badge";
+import BaselineNotice from "@/components/BaselineNotice";
 import { SCENARIOS } from "@/lib/samples/scenarios";
 
 export default function ScenarioPicker({ selected, onSelect }) {
+  const needsBaseline = SCENARIOS.find((scenario) => scenario.key === selected)?.needsBaseline;
+
   return (
     <section aria-labelledby="scenarios-title">
       <p className="section-label">Demo data</p>
@@ -40,6 +43,7 @@ export default function ScenarioPicker({ selected, onSelect }) {
           );
         })}
       </ul>
+      {needsBaseline && <BaselineNotice />}
     </section>
   );
 }

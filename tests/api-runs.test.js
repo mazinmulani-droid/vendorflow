@@ -41,6 +41,7 @@ describe("POST /api/submissions/:id/runs", () => {
 
     expect(response.headers.get("content-type")).toContain("application/x-ndjson");
     expect(response.headers.get("cache-control")).toContain("no-transform");
+    expect(response.headers.get("content-encoding")).toBe("identity");
     expect(events).toHaveLength(20);
     expect(events.at(-1).run.decision).toBe("approved");
   });

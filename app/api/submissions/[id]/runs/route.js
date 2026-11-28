@@ -11,8 +11,10 @@ export const maxDuration = 60; // seconds allowed on Vercel
 
 const STREAM_HEADERS = {
   "Content-Type": "application/x-ndjson; charset=utf-8",
-  // "no-transform" stops compression from holding lines back until the end.
   "Cache-Control": "no-store, no-transform",
+  // Stops the host compressing the stream: compressed lines were sometimes held
+  // back for several seconds on Vercel, then delivered all at once.
+  "Content-Encoding": "identity",
   "X-Accel-Buffering": "no",
 };
 

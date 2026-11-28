@@ -8,7 +8,7 @@ Deadline: **30 Nov 2026, 11:59 PM IST**
 | 0 | Project setup & first deploy | ✅ Done (29 Nov) — live at https://vendorflow-lemon.vercel.app |
 | 1 | Validation engine + unit tests | ✅ Done (29 Nov) |
 | 2 | Data layer & intake API | ✅ Done (29 Nov) |
-| 3 | Pipeline runner & streaming run API | 🟨 Done and tested locally (29 Nov). Live streaming test needs a push |
+| 3 | Pipeline runner & streaming run API | ✅ Done and tested on the live site (29 Nov) |
 | 4 | Submission form & live run view (happy path E2E) | ⬜ |
 | 5 | Dashboard, run history, rules page | ⬜ |
 | 6 | Edge cases, samples, seed, production acceptance | ⬜ (must-have line) |
@@ -152,6 +152,19 @@ Test data now in Supabase: VF-00001 to VF-00007. VF-00005 is the approved baseli
 
 Known limitation:
 - Two different submissions verified at exactly the same moment cannot see each other in the duplicate checks.
+
+### 29 Nov 2026 — Phase 3: live testing
+- Pushed and deployed. All eight demo scenarios gave the expected decision on the live site (VF-00008 to VF-00015).
+- Streaming: stages arrive one at a time. A few early runs delivered some lines 3–5 s late, in a burst; the server's own timestamps were evenly spaced, so the delay was in delivery. A local network drop (`EHOSTUNREACH`) happened in the same period. In 28 later alternating runs (compressed and uncompressed) no line was more than 1.1 s late.
+- Tried `Content-Encoding: identity` and a binary content type to stop compression. Vercel compressed both anyway, and compression was not shown to be the cause, so both changes were reverted.
+- Refusals: `.docx` (400) and a 3 MB file (413) refused by the app; a request over 4.5 MB refused by Vercel itself with a plain-text 413. No rows created.
+- Live replies contained no encrypted values or storage paths; `inspect` passed for a live-created submission.
+
+For Phase 4:
+- The form must check the 4 MB total in the browser and cope with a non-JSON 413.
+- The run view must cope with lines arriving late or the connection dropping: reload the saved run from `GET /api/submissions/:id`.
+
+Test data: VF-00001 to VF-00015 (VF-00008 has many repeat runs from the timing tests).
 
 ## Open decisions
 - Delete the test submissions now, or leave them for the Phase 6 reset.

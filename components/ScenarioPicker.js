@@ -9,8 +9,7 @@ export default function ScenarioPicker({ selected, onSelect }) {
 
   return (
     <section aria-labelledby="scenarios-title">
-      <p className="section-label">Demo data</p>
-      <h2 id="scenarios-title" className="mt-2 text-heading-sm">
+      <h2 id="scenarios-title" className="text-heading-sm">
         Load a sample submission
       </h2>
       <p className="mt-2 max-w-3xl text-body-sm">
@@ -26,23 +25,26 @@ export default function ScenarioPicker({ selected, onSelect }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => onSelect(scenario.key)}
-                className={`flex h-full w-full cursor-pointer flex-col items-start gap-2 rounded-sm border p-4 text-left hover:bg-frost ${
-                  active ? "border-indigo-ink bg-periwinkle-wash" : "border-lilac-border"
+                className={`flex h-full w-full cursor-pointer flex-col items-start gap-3 rounded-sm border p-4 text-left transition-colors ${
+                  active
+                    ? "border-indigo-ink bg-periwinkle-wash"
+                    : "border-frost hover:border-lavender-border hover:bg-mist"
                 }`}
               >
-                <span className="text-caption text-steel">
-                  {scenario.code}
-                  {active ? " · loaded" : ""}
+                <span className="flex w-full items-center justify-between gap-2">
+                  <span className="text-caption text-steel">
+                    {scenario.code}
+                    {active ? " · loaded" : ""}
+                  </span>
+                  <StatusBadge status={scenario.expected} />
                 </span>
-                <span className="flex-1 text-body-sm font-normal">{scenario.title}</span>
-                <span className="flex items-center gap-2 text-caption text-steel">
-                  Expect <StatusBadge status={scenario.expected} />
-                </span>
+                <span className="text-body">{scenario.title}</span>
               </button>
             </li>
           );
         })}
       </ul>
+      <p className="mt-2 text-caption text-steel">The label on each sample is its expected outcome.</p>
       {needsBaseline && <BaselineNotice />}
     </section>
   );

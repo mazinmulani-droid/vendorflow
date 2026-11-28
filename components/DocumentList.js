@@ -2,6 +2,7 @@
 "use client";
 import { useState } from "react";
 import { Badge } from "@/components/Badge";
+import Icon from "@/components/Icon";
 import { typeFromFilename } from "@/lib/validation/documents";
 import { DOCUMENT_TYPES } from "@/lib/validation/reference-data";
 
@@ -30,7 +31,8 @@ function DocumentRow({ document }) {
 
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-frost py-4">
-      <div className="min-w-0 flex-1 basis-64">
+      <Icon name="file" className="text-indigo-ink" />
+      <div className="min-w-0 flex-1 basis-56">
         <p className="text-body-sm font-normal">{DOCUMENT_TYPES[document.docType]}</p>
         <p className="break-all text-caption text-steel">
           {document.originalFilename} · {kilobytes(document.sizeBytes)}
@@ -39,14 +41,14 @@ function DocumentRow({ document }) {
       <Badge tone={genuine ? "tint" : "strong"} icon={genuine ? "check" : "cross"}>
         Contents: {contents}
       </Badge>
-      <button type="button" className="btn-ghost cursor-pointer" onClick={getLink}>
+      <button type="button" className="btn-small" onClick={getLink}>
         Get view link
       </button>
       {(link || message) && (
         <p className="w-full text-body-sm" role="status">
           {link ? (
             <>
-              <a href={link.url} target="_blank" rel="noreferrer" className="text-indigo-ink underline">
+              <a href={link.url} target="_blank" rel="noreferrer" className="link">
                 {genuine ? "Open document" : "Download file"}
               </a>{" "}
               (the link works for {link.expiresInSeconds} seconds)

@@ -94,6 +94,28 @@
     outline: 2px solid var(--color-indigo-ink);
     outline-offset: 2px;
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Jumping to a heading leaves room for the sticky header. */
+  [id] {
+    scroll-margin-top: 96px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 }
 
 @layer components {
@@ -120,20 +142,34 @@
     color: var(--color-slate);
   }
 
-  /* Buttons: filled primary, ghost secondary. No shadows. */
+  /* Buttons: filled primary, ghost secondary, small tertiary. No shadows. */
   .btn-primary,
-  .btn-ghost {
+  .btn-ghost,
+  .btn-small {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
+    cursor: pointer;
     border-radius: 4px;
     border: 1px solid transparent;
-    padding: 14.5px 24px;
     font-size: 14px;
     font-weight: 400;
     line-height: 1;
     letter-spacing: -0.14px;
     white-space: nowrap;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+
+  .btn-primary,
+  .btn-ghost {
+    padding: 14.5px 24px;
+  }
+
+  .btn-small {
+    padding: 8px 12px;
+    border-color: var(--color-lilac-border);
+    color: var(--color-indigo-ink);
   }
 
   .btn-primary {
@@ -150,8 +186,97 @@
     color: var(--color-indigo-ink);
   }
 
-  .btn-ghost:hover {
+  .btn-ghost:hover,
+  .btn-small:hover {
     background: var(--color-frost);
+  }
+
+  .btn-primary:disabled,
+  .btn-ghost:disabled,
+  .btn-small:disabled {
+    cursor: wait;
+    opacity: 0.6;
+  }
+
+  @media (max-width: 479px) {
+    .btn-compact {
+      padding: 10px 14px;
+    }
+  }
+
+  /* Links: inline underline, or a text action with a chevron */
+  .link {
+    color: var(--color-indigo-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .link:hover {
+    color: var(--color-indigo-hover);
+  }
+
+  .link-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    color: var(--color-indigo-ink);
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .link-action:hover {
+    color: var(--color-indigo-hover);
+  }
+
+  /* Text inputs and selects */
+  .field {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 4px;
+    border: 1px solid var(--color-lavender-border);
+    background: var(--color-pure-white);
+    padding: 10px 12px;
+    font-size: 16px;
+    color: var(--color-midnight-ink);
+    transition: border-color 120ms ease;
+  }
+
+  .field:hover {
+    border-color: var(--color-amethyst-edge);
+  }
+
+  .field:focus {
+    border-color: var(--color-indigo-ink);
+  }
+
+  /* A short message set apart from the page */
+  .callout {
+    border-radius: 4px;
+    background: var(--color-periwinkle-wash);
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .callout-alert {
+    border-radius: 4px;
+    border: 1px solid var(--color-midnight-ink);
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Placeholder block shown while data loads */
+  .skeleton {
+    border-radius: 4px;
+    background: var(--color-frost);
+    animation: skeleton-pulse 1.4s ease-in-out infinite;
+  }
+
+  /* A result that has just arrived from the server */
+  .appear {
+    animation: appear 240ms ease-out;
   }
 
   /* Pill-shaped tag */
@@ -163,5 +288,20 @@
     font-size: 12px;
     font-weight: 400;
     color: var(--color-midnight-ink);
+  }
+}
+
+/* Starts partly visible on purpose: browsers pause animations in background
+   tabs, and results must stay readable even then. */
+@keyframes appear {
+  from {
+    opacity: 0.6;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.45;
   }
 }

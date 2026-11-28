@@ -49,7 +49,9 @@ npm run samples                   # regenerate public/samples documents
 - Follow `design.md`. Tokens live in `app/globals.css`; default Tailwind colours, shadows, radii and bold weights are removed on purpose. Spacing utilities keep Tailwind's 4px steps (`p-8` = 32px).
 - Font is Inter Tight (the listed substitute for sohne-var), weight 300; 400 for small UI text; 600 only for the wordmark.
 - 4px radius everywhere (pills only for tags). No shadows. No green, red or orange.
-- A filled primary button is paired with a ghost button (`.btn-primary`, `.btn-ghost`).
+- A filled primary button is paired with a ghost button (`.btn-primary`, `.btn-ghost`); `.btn-small` is the quiet third level. Shared styles (`.field`, `.callout`, `.link`, `.skeleton`) are in `app/globals.css`.
+- Pages start with `components/PageHeader.js`. The submission page shows the stage timeline beside the decision (decision first on phones).
+- Entry animations must start partly visible: background tabs pause animations.
 - **Status without extra colours:** Approved / Pending / Rejected and BLOCK / FIX / REVIEW must be told apart by text label + line icon + the allowed indigo/navy/tint styles. Never by colour alone.
 - Slate and steel are for labels and single sentences; paragraphs use midnight ink.
 - It is a style reference only: never use Stripe's name or logo in the app.

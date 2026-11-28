@@ -6,18 +6,50 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { StatusBadge } from "@/components/Badge";
 import DocumentList from "@/components/DocumentList";
+import Icon from "@/components/Icon";
 import RunHistory from "@/components/RunHistory";
 import RunView from "@/components/RunView";
 import SubmittedDetails from "@/components/SubmittedDetails";
 import { followRun } from "@/lib/client/follow-run";
 import { formatDateTime } from "@/lib/client/format";
 import { fromSavedRun } from "@/lib/client/run-state";
+import { ENTITY_TYPES, GST_STATES } from "@/lib/validation/reference-data";
 
 async function fetchSubmission(id) {
   const response = await fetch(`/api/submissions/${id}`, { cache: "no-store" });
   const body = await response.json();
   if (!response.ok) throw new Error(body.error ?? "Could not load the submission.");
   return body;
+}
+
+function LoadingState() {
+  return (
+    <div className="page-column py-12" role="status">
+      <span className="sr-only">Loading submission…</span>
+      <div className="skeleton h-12 max-w-xl" />
+      <div className="skeleton mt-4 h-6 max-w-sm" />
+      <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1fr)_420px]">
+        <div className="grid gap-3">
+          {[1, 2, 3, 4, 5, 6].map((row) => (
+            <div key={row} className="skeleton h-14" />
+          ))}
+        </div>
+        <div className="skeleton order-first h-72 lg:order-none" />
+      </div>
+    </div>
+  );
+}
+
+// A section further down the page, with its heading.
+function Section({ title, children }) {
+  return (
+    <section className="border-t border-frost">
+      <div className="page-column py-12">
+        <h2 className="text-heading-sm">{title}</h2>
+        <div className="mt-6">{children}</div>
+      </div>
+    </section>
+  );
 }
 
 export default function SubmissionView({ id, autoRun }) {
@@ -76,11 +108,11 @@ export default function SubmissionView({ id, autoRun }) {
     return (
       <div className="page-column py-16">
         <h1 className="text-heading">This submission could not be shown</h1>
-        <p className="mt-4 text-body" role="alert">
+        <p className="callout-alert mt-6 max-w-2xl" role="alert">
           {loadError}
         </p>
         <div className="mt-8 flex flex-wrap gap-2">
-          <button type="button" className="btn-primary cursor-pointer" onClick={load}>
+          <button type="button" className="btn-primary" onClick={load}>
             Try again
           </button>
           <Link href="/" className="btn-ghost">
@@ -91,85 +123,82 @@ export default function SubmissionView({ id, autoRun }) {
     );
   }
 
-  if (!data) return <p className="page-column py-16 text-body">Loading submission…</p>;
+  if (!data) return <LoadingState />;
 
   const { submission, documents, runs } = data;
   const latest = runs[0];
   const chosen = runs.find((run) => run.id === chosenRunId);
   const current = liveRun ?? (latest ? fromSavedRun(latest) : null);
   const shown = chosen ? fromSavedRun(chosen) : current;
+  const facts = [
+    submission.referenceCode,
+    ENTITY_TYPES[submission.entityType]?.label,
+    GST_STATES[submission.stateCode]?.name,
+    `Submitted ${formatDateTime(submission.createdAt)}`,
+  ].filter(Boolean);
 
   return (
     <>
-      <section className="page-column py-12">
-        <p className="section-label">Submission {submission.referenceCode}</p>
-        <h1 className="mt-2 break-words text-heading md:text-heading-lg">
-          {submission.legalName || "Unnamed vendor"}
-        </h1>
-        <div className="mt-4 flex flex-wrap items-center gap-4">
-          <StatusBadge status={busy ? "processing" : submission.status} />
-          <span className="text-body-sm text-steel">
-            Submitted {formatDateTime(submission.createdAt)}
-          </span>
-        </div>
-        <div className="mt-8 flex flex-wrap gap-2">
-          <button
-            type="button"
-            className="btn-primary cursor-pointer disabled:cursor-wait disabled:opacity-60"
-            disabled={busy}
-            onClick={() => verify(latest?.runNumber ?? 0)}
-          >
-            {busy ? "Verifying…" : latest ? "Run verification again" : "Run verification"}
-          </button>
-          <Link href="/" className="btn-ghost">
-            Back to dashboard
+      <section className="border-b border-frost">
+        <div className="page-column py-8 md:py-12">
+          <Link href="/" className="link-action">
+            <Icon name="back" />
+            Dashboard
           </Link>
-        </div>
-        {runError && (
-          <p className="mt-4 text-body-sm" role="alert">
-            {runError}
-          </p>
-        )}
-      </section>
-
-      <div className="border-t border-frost">
-        <div className="page-column py-12">
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
+            <div className="min-w-0">
+              <h1 className="break-words text-heading md:text-heading-lg">
+                {submission.legalName || "Unnamed vendor"}
+              </h1>
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <StatusBadge status={busy ? "processing" : submission.status} />
+                <span className="text-body-sm text-steel">{facts.join(" · ")}</span>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                className="btn-primary"
+                disabled={busy}
+                onClick={() => verify(latest?.runNumber ?? 0)}
+              >
+                {busy ? "Verifying…" : latest ? "Run verification again" : "Run verification"}
+              </button>
+              <Link href="/submit" className="btn-ghost">
+                Submit another
+              </Link>
+            </div>
+          </div>
+          {runError && (
+            <p className="callout-alert mt-6" role="alert">
+              {runError}
+            </p>
+          )}
           {chosen && chosen.id !== latest.id && (
-            <p className="mb-8 bg-periwinkle-wash p-4 text-body-sm">
+            <p className="callout mt-6">
               You are looking at an earlier run. The status above comes from the latest one.
             </p>
           )}
-          {shown ? (
-            <RunView run={shown} />
-          ) : (
-            <p className="text-body">This submission has not been verified yet.</p>
-          )}
-        </div>
-      </div>
-
-      {runs.length > 0 && (
-        <section className="border-t border-frost">
-          <div className="page-column py-12">
-            <h2 className="text-heading-sm">Run history</h2>
-            <div className="mt-4">
-              <RunHistory runs={runs} shownId={shown?.id} onSelect={setChosenRunId} />
-            </div>
-          </div>
-        </section>
-      )}
-
-      <section className="border-t border-frost">
-        <div className="page-column py-12">
-          <h2 className="text-heading-sm">Submitted details</h2>
-          <div className="mt-8">
-            <SubmittedDetails submission={submission} />
-          </div>
-          <h2 className="mt-12 text-heading-sm">Documents</h2>
-          <div className="mt-4">
-            <DocumentList documents={documents} />
-          </div>
         </div>
       </section>
+
+      {shown ? (
+        <RunView run={shown} />
+      ) : (
+        <p className="page-column py-12 text-body">This submission has not been verified yet.</p>
+      )}
+
+      <Section title="Submitted details">
+        <SubmittedDetails submission={submission} />
+      </Section>
+      <Section title="Documents">
+        <DocumentList documents={documents} />
+      </Section>
+      {runs.length > 0 && (
+        <Section title="Run history">
+          <RunHistory runs={runs} shownId={shown?.id} onSelect={setChosenRunId} />
+        </Section>
+      )}
     </>
   );
 }

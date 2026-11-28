@@ -1,14 +1,13 @@
 // The vendor submission form. It deliberately does not insist on complete or
 // correct details: finding what is wrong is the job of the verification process.
 "use client";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FileField, SelectField, TextField } from "@/components/FormFields";
 import ScenarioPicker from "@/components/ScenarioPicker";
+import { buildScenario, SCENARIOS } from "@/lib/samples/scenarios";
 import { checkSelectedFiles } from "@/lib/client/upload-limits";
 import { sampleFile } from "@/lib/samples/files";
-import { buildScenario } from "@/lib/samples/scenarios";
 import { DOCUMENT_TYPES, ENTITY_TYPES, GST_STATES } from "@/lib/validation/reference-data";
 
 const EMPTY = {
@@ -31,17 +30,32 @@ const DOCUMENT_HINTS = {
   msme_certificate: "Optional",
 };
 
-function Section({ title, children }) {
+const SAMPLE_LINKS = [
+  ["pan_card.pdf", "PAN card"],
+  ["cancelled_cheque.pdf", "Cheque"],
+  ["gst_certificate.pdf", "GST certificate"],
+  ["disguised_cheque.pdf", "Disguised file"],
+];
+
+// One part of the form: its title on the left, its fields on the right.
+function Section({ title, description, children }) {
   return (
-    <fieldset className="border-t border-frost py-8">
+    <fieldset className="border-t border-frost">
       <legend className="sr-only">{title}</legend>
-      <h2 className="text-heading-sm" aria-hidden="true">
-        {title}
-      </h2>
-      <div className="mt-6 grid max-w-4xl gap-4 sm:grid-cols-2">{children}</div>
+      <div className="page-column grid gap-6 py-10 lg:grid-cols-[320px_minmax(0,1fr)]">
+        <div>
+          <h2 className="text-heading-sm" aria-hidden="true">
+            {title}
+          </h2>
+          <p className="mt-2 max-w-xs text-body-sm text-steel">{description}</p>
+        </div>
+        <div className="max-w-3xl">{children}</div>
+      </div>
     </fieldset>
   );
 }
+
+const Grid = ({ children }) => <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">{children}</div>;
 
 // Turns a demo scenario into form values and files.
 function loadScenario(key) {
@@ -121,38 +135,41 @@ export default function VendorForm() {
   }
 
   const field = (name) => ({ id: name, value: values[name], onChange: setValue });
+  const loaded = SCENARIOS.find((scenario) => scenario.key === values.scenarioKey);
 
+  // The samples sit inside the form so the bottom bar is in view while choosing one.
   return (
-    <>
-      <div className="page-column pb-12">
+    <form onSubmit={submit} noValidate>
+      <div className="page-column py-10">
         <ScenarioPicker selected={values.scenarioKey} onSelect={applyScenario} />
       </div>
 
-      <form onSubmit={submit} className="page-column pb-16" noValidate>
-        <Section title="Company">
-          <TextField label="Legal name" {...field("legalName")} />
+      <Section title="Company" description="Who the vendor is and how to reach them.">
+        <Grid>
+          <TextField label="Legal name" wide {...field("legalName")} />
           <TextField label="Trade name (optional)" {...field("tradeName")} />
           <SelectField label="Entity type" options={ENTITY_OPTIONS} {...field("entityType")} />
-          <TextField
-            label="Authorised signatory or proprietor"
-            {...field("contactName")}
-          />
+          <TextField label="Authorised signatory or proprietor" wide {...field("contactName")} />
           <TextField label="Email" type="email" {...field("email")} />
           <TextField label="Phone" inputMode="tel" {...field("phone")} />
-          <TextField label="Address" {...field("addressLine")} />
+          <TextField label="Address" wide {...field("addressLine")} />
           <TextField label="City" {...field("city")} />
           <SelectField label="State" options={STATE_OPTIONS} {...field("stateCode")} />
           <TextField label="Pincode" inputMode="numeric" {...field("pincode")} />
-        </Section>
+        </Grid>
+      </Section>
 
-        <Section title="Tax">
+      <Section title="Tax" description="PAN and GST registration. These are cross-checked.">
+        <Grid>
           <TextField label="PAN" hint="10 characters, as on the PAN card" {...field("pan")} />
           <SelectField label="GST registered?" options={YES_NO} {...field("gstRegistered")} />
-          <TextField label="GSTIN" hint="15 characters, if GST registered" {...field("gstin")} />
-        </Section>
+          <TextField label="GSTIN" hint="15 characters, if GST registered" wide {...field("gstin")} />
+        </Grid>
+      </Section>
 
-        <Section title="Bank">
-          <TextField label="Account holder name" {...field("bankAccountHolder")} />
+      <Section title="Bank" description="The account payments would be made to.">
+        <Grid>
+          <TextField label="Account holder name" wide {...field("bankAccountHolder")} />
           <TextField label="Bank name" {...field("bankName")} />
           <TextField label="IFSC code" {...field("ifsc")} />
           <TextField
@@ -166,73 +183,66 @@ export default function VendorForm() {
             inputMode="numeric"
             {...field("confirmAccountNumber")}
           />
-        </Section>
+        </Grid>
+      </Section>
 
-        <fieldset className="border-t border-frost py-8">
-          <legend className="sr-only">Documents</legend>
-          <h2 className="text-heading-sm" aria-hidden="true">
-            Documents
-          </h2>
-          <p className="mt-2 text-body-sm">
-            PDF, PNG or JPEG. Up to 2 MB each and 4 MB in total. To try uploading by hand, download a{" "}
-            <a href="/samples/pan_card.pdf" download className="text-indigo-ink underline">
-              sample PAN card
+      <Section title="Documents" description="PDF, PNG or JPEG. Up to 2 MB each and 4 MB in total.">
+        <div className="border-t border-frost">
+          {Object.entries(DOCUMENT_TYPES).map(([docType, label]) => (
+            <FileField
+              key={docType}
+              id={docType}
+              label={label}
+              hint={DOCUMENT_HINTS[docType]}
+              file={files[docType]}
+              onChange={setFile}
+            />
+          ))}
+        </div>
+        <p className="mt-4 text-body-sm">
+          To try uploading by hand, download:{" "}
+          {SAMPLE_LINKS.map(([file, text]) => (
+            <a key={file} href={`/samples/${file}`} download className="link mr-3 inline-block">
+              {text}
             </a>
-            ,{" "}
-            <a href="/samples/cancelled_cheque.pdf" download className="text-indigo-ink underline">
-              cheque
-            </a>
-            ,{" "}
-            <a href="/samples/gst_certificate.pdf" download className="text-indigo-ink underline">
-              GST certificate
-            </a>{" "}
-            or a{" "}
-            <a href="/samples/disguised_cheque.pdf" download className="text-indigo-ink underline">
-              disguised file
-            </a>
-            .
-          </p>
-          <div className="mt-6 max-w-4xl">
-            {Object.entries(DOCUMENT_TYPES).map(([docType, label]) => (
-              <FileField
-                key={docType}
-                id={docType}
-                label={label}
-                hint={DOCUMENT_HINTS[docType]}
-                file={files[docType]}
-                onChange={setFile}
-              />
-            ))}
-          </div>
-        </fieldset>
+          ))}
+        </p>
+        <p className="callout mt-6">
+          Demonstration only: use made-up data. Anyone with the link to this app can view
+          submissions. Nothing is verified with a government or bank service.
+        </p>
+      </Section>
 
-        <div className="border-t border-frost pt-8">
-          <p className="max-w-3xl bg-periwinkle-wash p-4 text-body-sm">
-            Demonstration only: use made-up data. Anyone with the link to this app can view
-            submissions. Nothing is verified with a government or bank service.
-          </p>
+      {/* Stays at the bottom of the window, so submitting never needs scrolling. */}
+      <div className="sticky bottom-0 z-30 border-t border-frost bg-pure-white">
+        <div className="page-column py-3">
           {error && (
-            <p className="mt-4 rounded-sm border border-midnight-ink p-4 text-body-sm" role="alert">
+            <p className="callout-alert mb-3" role="alert">
               {error}
             </p>
           )}
-          <div className="mt-8 flex flex-wrap gap-2">
-            <button
-              type="submit"
-              disabled={sending}
-              className="btn-primary cursor-pointer disabled:cursor-wait disabled:opacity-60"
-            >
-              {sending ? "Saving…" : "Submit and verify"}
-            </button>
-            <button type="button" className="btn-ghost cursor-pointer" onClick={clearForm}>
-              Clear form
-            </button>
-            <Link href="/" className="btn-ghost">
-              Cancel
-            </Link>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="min-w-0 text-body-sm" role="status">
+              {loaded ? (
+                <>
+                  <span className="tag mr-2">{loaded.code}</span>
+                  {loaded.title}
+                </>
+              ) : (
+                "Manual entry"
+              )}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <button type="submit" disabled={sending} className="btn-primary btn-compact">
+                {sending ? "Saving…" : "Submit and verify"}
+              </button>
+              <button type="button" className="btn-ghost btn-compact" onClick={clearForm}>
+                Clear form
+              </button>
+            </div>
           </div>
         </div>
-      </form>
-    </>
+      </div>
+    </form>
   );
 }

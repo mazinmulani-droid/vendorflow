@@ -7,44 +7,41 @@ const TITLES = { approved: "Approved", pending: "Pending", rejected: "Rejected" 
 export default function DecisionCard({ run }) {
   return (
     <section
-      className="rounded-sm border border-lavender-border p-4 sm:p-8"
+      className="appear rounded-sm border border-lavender-border p-5 sm:p-6"
       aria-labelledby="decision-title"
     >
       <p className="section-label">Decision</p>
-      <div className="mt-2 flex flex-wrap items-center gap-4">
-        <h2 id="decision-title" className="text-heading md:text-heading-lg">
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+        <h2 id="decision-title" className="text-heading-lg">
           {TITLES[run.decision]}
         </h2>
         <StatusBadge status={run.decision} />
       </div>
-      <p className="mt-4 text-body-lg">{run.summary}</p>
-      <p className="mt-2 text-body">
-        <span className="font-normal">Next action:</span> {run.nextAction}
-      </p>
+      <p className="mt-4 text-body">{run.summary}</p>
+
+      <dl className="mt-4 border-t border-frost pt-4">
+        <dt className="text-caption text-steel">Next action</dt>
+        <dd className="mt-1 text-body-lg">{run.nextAction}</dd>
+      </dl>
 
       {run.reasons.length > 0 && (
-        <div className="mt-8">
-          <h3 className="text-body font-normal">Why</h3>
-          <ul className="mt-2">
+        <div className="mt-4">
+          <h3 className="text-caption text-steel">Why</h3>
+          <ul className="mt-1">
             {run.reasons.map((reason, index) => (
-              <li
-                key={`${reason.ruleId}-${index}`}
-                className="grid gap-2 border-t border-frost py-3 sm:grid-cols-[150px_1fr]"
-              >
-                <div>
+              <li key={`${reason.ruleId}-${index}`} className="border-t border-frost py-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <SeverityBadge severity={reason.severity} />
+                  <span className="text-caption text-steel">{reason.ruleId}</span>
                 </div>
-                <p className="min-w-0 break-words text-body-sm">
-                  <span className="mr-2 text-caption text-steel">{reason.ruleId}</span>
-                  {reason.message}
-                </p>
+                <p className="mt-2 break-words text-body-sm">{reason.message}</p>
               </li>
             ))}
           </ul>
         </div>
       )}
 
-      <p className="mt-8 bg-periwinkle-wash p-4 text-body-sm">
+      <p className="callout mt-4">
         {run.decision === "approved"
           ? LOCAL_CHECKS_NOTICE
           : "This decision uses local checks only. External PAN, GST and bank verification are not integrated in this build."}

@@ -3,10 +3,14 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import Icon from "@/components/Icon";
 import RecentRuns from "@/components/RecentRuns";
 import StatsCards from "@/components/StatsCards";
 import SubmissionsTable from "@/components/SubmissionsTable";
-import { countByFilter, filterSubmissions } from "@/lib/client/dashboard";
+import { countByFilter, filterSubmissions, FILTERS } from "@/lib/client/dashboard";
+
+const PAGE_SIZE = 10;
+const RUNS_SHOWN = 6;
 
 async function read(path) {
   const response = await fetch(path, { cache: "no-store" });
@@ -15,12 +19,32 @@ async function read(path) {
   return body;
 }
 
+function LoadingState() {
+  return (
+    <div className="page-column py-12" role="status">
+      <span className="sr-only">Loading submissions…</span>
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
+        {FILTERS.map(([filter]) => (
+          <div key={filter} className="skeleton h-28" />
+        ))}
+      </div>
+      <div className="mt-12 grid gap-3">
+        {[1, 2, 3, 4, 5].map((row) => (
+          <div key={row} className="skeleton h-14" />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Dashboard() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState("all");
   const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(PAGE_SIZE);
+  const [allRuns, setAllRuns] = useState(false);
 
   const fetchAll = useCallback(async () => {
     try {
@@ -45,85 +69,132 @@ export default function Dashboard() {
     fetchAll();
   }
 
+  // Changing what is shown starts again from the first page.
+  function choose(filter) {
+    setStatus(filter);
+    setLimit(PAGE_SIZE);
+  }
+
+  function search(text) {
+    setQuery(text);
+    setLimit(PAGE_SIZE);
+  }
+
   if (!data) {
+    if (!error) return <LoadingState />;
     return (
-      <div className="page-column pb-16">
-        {error ? (
-          <>
-            <p className="text-body" role="alert">
-              {error}
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <button type="button" className="btn-primary cursor-pointer" onClick={refresh}>
-                Try again
-              </button>
-              <Link href="/submit" className="btn-ghost">
-                New vendor
-              </Link>
-            </div>
-          </>
-        ) : (
-          <p className="text-body">Loading submissions…</p>
-        )}
+      <div className="page-column py-12">
+        <p className="callout-alert max-w-2xl" role="alert">
+          {error}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button type="button" className="btn-primary" onClick={refresh}>
+            Try again
+          </button>
+          <Link href="/submit" className="btn-ghost">
+            New vendor
+          </Link>
+        </div>
       </div>
     );
   }
 
-  const shown = filterSubmissions(data.submissions, { status, query });
+  const matching = filterSubmissions(data.submissions, { status, query });
+  const visible = matching.slice(0, limit);
+  const filtered = status !== "all" || query.trim() !== "";
+  const runs = allRuns ? data.runs : data.runs.slice(0, RUNS_SHOWN);
 
   return (
     <>
-      <div className="page-column pb-12">
-        <StatsCards counts={countByFilter(data.submissions)} selected={status} onSelect={setStatus} />
-      </div>
+      <section aria-label="Totals by outcome" className="border-b border-frost">
+        <div className="page-column">
+          <StatsCards counts={countByFilter(data.submissions)} selected={status} onSelect={choose} />
+        </div>
+      </section>
 
-      <section className="border-t border-frost">
-        <div className="page-column py-12">
+      <section>
+        <div className="page-column py-12 md:py-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-heading">Submissions</h2>
-            <div className="flex flex-wrap items-end gap-2">
-              <label className="text-caption text-steel">
-                Search by name or reference
+            <div>
+              <h2 className="text-heading">Submissions</h2>
+              <p className="mt-2 text-body-sm text-steel" role="status">
+                {matching.length === 0
+                  ? "Nothing to show"
+                  : `Showing ${visible.length} of ${matching.length}`}
+                {filtered && " matching your filter"}
+              </p>
+            </div>
+            <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+              <label className="relative min-w-0 flex-1 sm:w-80 sm:flex-none">
+                <span className="sr-only">Search by vendor name or reference</span>
+                <Icon
+                  name="search"
+                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-indigo-ink"
+                />
                 <input
                   type="search"
                   value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  className="mt-1 block w-64 max-w-full rounded-sm border border-lavender-border px-3 py-2.5 text-body-sm text-midnight-ink"
+                  placeholder="Search name or reference"
+                  onChange={(event) => search(event.target.value)}
+                  className="field pl-10"
                 />
               </label>
-              <button type="button" className="btn-ghost cursor-pointer" onClick={refresh}>
+              {filtered && (
+                <button
+                  type="button"
+                  className="btn-small"
+                  onClick={() => {
+                    choose("all");
+                    setQuery("");
+                  }}
+                >
+                  Clear filter
+                </button>
+              )}
+              <button type="button" className="btn-small" onClick={refresh}>
                 {loading ? "Refreshing…" : "Refresh"}
               </button>
             </div>
           </div>
           {error && (
-            <p className="mt-4 text-body-sm" role="alert">
+            <p className="callout-alert mt-4" role="alert">
               {error} Showing the last results.
             </p>
           )}
           <div className="mt-6">
-            {shown.length > 0 ? (
-              <SubmissionsTable items={shown} />
+            {visible.length > 0 ? (
+              <SubmissionsTable items={visible} />
             ) : (
-              <p className="text-body-sm">
+              <p className="callout">
                 {data.submissions.length === 0
                   ? "No submissions yet. Add a vendor to begin."
                   : "No submissions match this filter."}
               </p>
             )}
           </div>
+          {matching.length > visible.length && (
+            <button type="button" className="btn-ghost mt-6" onClick={() => setLimit(limit + PAGE_SIZE)}>
+              Show {Math.min(PAGE_SIZE, matching.length - visible.length)} more
+            </button>
+          )}
           {data.submissions.length >= 200 && (
-            <p className="mt-4 text-caption text-steel">Showing the latest 200 submissions.</p>
+            <p className="mt-4 text-caption text-steel">Only the latest 200 submissions are listed.</p>
           )}
         </div>
       </section>
 
       <section className="border-t border-frost">
-        <div className="page-column py-12">
+        <div className="page-column py-12 md:py-16">
           <h2 className="text-heading">Recent runs</h2>
           <div className="mt-6">
-            <RecentRuns runs={data.runs} />
+            <RecentRuns runs={runs} />
           </div>
+          {data.runs.length > RUNS_SHOWN && (
+            <button type="button" className="link-action mt-4" onClick={() => setAllRuns(!allRuns)}>
+              {allRuns ? "Show fewer runs" : `Show ${data.runs.length} recent runs`}
+              <Icon name="chevron" />
+            </button>
+          )}
         </div>
       </section>
     </>

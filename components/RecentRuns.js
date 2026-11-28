@@ -3,27 +3,30 @@ import Link from "next/link";
 import { StageBadge, StatusBadge } from "@/components/Badge";
 import { formatDateTime } from "@/lib/client/format";
 
-const seconds = (ms) => (ms === null || ms === undefined ? "" : `${(ms / 1000).toFixed(1)} s`);
+const seconds = (ms) => `${(ms / 1000).toFixed(1)} s`;
 
 export default function RecentRuns({ runs }) {
   if (runs.length === 0) return <p className="text-body-sm">No verification runs yet.</p>;
 
   return (
-    <ul>
+    <ul className="border-t border-frost">
       {runs.map((run) => (
         <li
           key={run.id}
-          className="grid gap-2 border-t border-frost py-3 md:grid-cols-[170px_1fr_auto] md:items-center"
+          className="relative grid gap-x-6 gap-y-2 border-b border-frost py-4 hover:bg-mist md:grid-cols-[180px_1fr_auto] md:items-center"
         >
           <span className="text-caption text-steel">{formatDateTime(run.startedAt)}</span>
           <div className="min-w-0">
-            <p className="break-words text-body-sm">
-              <Link href={`/submissions/${run.submissionId}`} className="text-indigo-ink underline">
-                {run.referenceCode}
-              </Link>{" "}
-              {run.legalName || "Unnamed vendor"} · run {run.runNumber}
-              {run.durationMs !== null && ` · took ${seconds(run.durationMs)}`}
-            </p>
+            <Link
+              href={`/submissions/${run.submissionId}`}
+              className="break-words text-body-sm font-normal after:absolute after:inset-0 hover:text-indigo-ink"
+            >
+              {run.legalName || "Unnamed vendor"}
+            </Link>
+            <span className="ml-2 text-caption text-steel">
+              {run.referenceCode} · run {run.runNumber}
+              {run.durationMs !== null && ` · ${seconds(run.durationMs)}`}
+            </span>
             {run.summary && <p className="mt-1 text-body-sm">{run.summary}</p>}
           </div>
           <div>

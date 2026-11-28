@@ -212,8 +212,25 @@ Before recording the demo:
   `npm run seed -- https://vendorflow-lemon.vercel.app --reset --yes-delete-everything`
 - Avoid 30 Nov 18:30–20:30 (Supabase maintenance).
 
+### 29 Nov 2026 — UI redesign (frontend only)
+The requested `/frontend-design` skill was not installed or available, so the redesign followed `design.md` directly.
+
+Changed (only `app/` pages, global styles and `components/`; no API, `lib/`, database or script changes):
+- Header with active-page underline (stays in view on wide screens), three-column footer, shared page header, skip link, 404 page.
+- Dashboard: large totals without cards, search with icon, clear filter, 10 rows at a time, clickable rows, shorter recent-runs list, loading placeholders.
+- Submission page: stage timeline on the left, decision (or progress) beside it; only results needing attention are open; progress bar counts finished stages.
+- Form: titled sections beside the fields, submit bar fixed to the bottom of the window, tidier sample and document pickers.
+- Rules page: numbered outcome ladder and a stage index.
+
+Test results:
+- Vitest: 292 of 292 passed. ESLint: no problems. Production build: passed.
+- Browser (local app): dashboard filter, search, show more and row click; two full live runs (E3 on desktop, E1 on a phone width); document link; earlier run and failed run views; rules anchors; 404; no sideways scrolling at 320, 375, 800 and 1280 px; no console or server errors; no shadows or radius over 4 px on the dashboard.
+- Fixed during testing: content could stay invisible in a background tab; the phone submit bar was hidden while choosing a sample; a failed run counted its failed stage as finished.
+- The redesign is committed locally and not deployed. It has not been tested on the live site, or in Safari or Firefox.
+
 ## Open decisions
-- Reset the demo data now? (Permanently deletes all test submissions and files.)
+- Deploy the redesign?
+- Reset the demo data? (Permanently deletes all test submissions and files.)
 
 ## Known issues
 - The Browser pane could not copy to the system clipboard; the owner copied the Supabase key from Chrome.

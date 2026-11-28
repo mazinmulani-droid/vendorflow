@@ -23,12 +23,14 @@ export default function FollowUpMessage({ followUp, internalNotes = [] }) {
         <h2 id="follow-up-title" className="mt-2 text-heading-sm">
           Message to the vendor
         </h2>
-        <div className="mt-4 rounded-sm border border-frost bg-mist p-4">
-          <p className="text-body-sm font-normal">Subject: {followUp.subject}</p>
-          <p className="mt-4 whitespace-pre-wrap break-words text-body-sm">{followUp.body}</p>
+        <div className="mt-4 rounded-sm border border-frost">
+          <p className="border-b border-frost bg-mist px-5 py-3 text-body-sm font-normal">
+            Subject: {followUp.subject}
+          </p>
+          <p className="whitespace-pre-wrap break-words px-5 py-4 text-body-sm">{followUp.body}</p>
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-4">
-          <button type="button" className="btn-ghost cursor-pointer" onClick={copy}>
+          <button type="button" className="btn-ghost" onClick={copy}>
             Copy message
           </button>
           <span className="text-body-sm text-steel" role="status">

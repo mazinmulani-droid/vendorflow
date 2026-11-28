@@ -1,22 +1,21 @@
 // Labelled form controls with the same look.
-const CONTROL =
-  "mt-1 w-full rounded-sm border border-lavender-border bg-pure-white px-3 py-2.5 text-body";
+import Icon from "@/components/Icon";
 
-function Field({ id, label, hint, children }) {
+function Field({ id, label, hint, wide, children }) {
   return (
-    <div className="min-w-0">
+    <div className={`min-w-0 ${wide ? "sm:col-span-2" : ""}`}>
       <label htmlFor={id} className="text-body-sm font-normal">
         {label}
       </label>
-      {children}
+      <div className="mt-1">{children}</div>
       {hint && <p className="mt-1 text-caption text-steel">{hint}</p>}
     </div>
   );
 }
 
-export function TextField({ id, label, hint, value, onChange, ...input }) {
+export function TextField({ id, label, hint, wide, value, onChange, ...input }) {
   return (
-    <Field id={id} label={label} hint={hint}>
+    <Field id={id} label={label} hint={hint} wide={wide}>
       <input
         id={id}
         name={id}
@@ -24,7 +23,7 @@ export function TextField({ id, label, hint, value, onChange, ...input }) {
         onChange={(event) => onChange(id, event.target.value)}
         maxLength={200}
         autoComplete="off"
-        className={CONTROL}
+        className="field"
         {...input}
       />
     </Field>
@@ -32,15 +31,15 @@ export function TextField({ id, label, hint, value, onChange, ...input }) {
 }
 
 // options: [[value, text], ...]
-export function SelectField({ id, label, hint, value, onChange, options }) {
+export function SelectField({ id, label, hint, wide, value, onChange, options }) {
   return (
-    <Field id={id} label={label} hint={hint}>
+    <Field id={id} label={label} hint={hint} wide={wide}>
       <select
         id={id}
         name={id}
         value={value}
         onChange={(event) => onChange(id, event.target.value)}
-        className={CONTROL}
+        className="field"
       >
         <option value="">Select…</option>
         {options.map(([optionValue, text]) => (
@@ -55,13 +54,23 @@ export function SelectField({ id, label, hint, value, onChange, options }) {
 
 export function FileField({ id, label, hint, file, onChange }) {
   return (
-    <div className="min-w-0 border-t border-frost py-4">
-      <p className="text-body-sm font-normal" id={`${id}-label`}>
-        {label}
-      </p>
-      {hint && <p className="mt-1 text-caption text-steel">{hint}</p>}
-      <div className="mt-2 flex flex-wrap items-center gap-3">
-        <label className="btn-ghost cursor-pointer focus-within:outline-2 focus-within:outline-indigo-ink">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-frost py-4">
+      <Icon name="file" className={file ? "text-indigo-ink" : "text-smoke"} />
+      <div className="min-w-0 flex-1 basis-56">
+        <p className="text-body-sm font-normal" id={`${id}-label`}>
+          {label}
+        </p>
+        <p className="break-all text-caption text-steel">
+          {file ? file.name : `No file chosen · ${hint}`}
+        </p>
+      </div>
+      <div className="flex items-center gap-3">
+        {file && (
+          <button type="button" className="link-action" onClick={() => onChange(id, null)}>
+            Remove
+          </button>
+        )}
+        <label className="btn-small focus-within:outline-2 focus-within:outline-indigo-ink">
           {file ? "Replace file" : "Choose file"}
           <input
             type="file"
@@ -75,16 +84,6 @@ export function FileField({ id, label, hint, file, onChange }) {
             }}
           />
         </label>
-        <span className="min-w-0 break-all text-body-sm">{file ? file.name : "No file chosen"}</span>
-        {file && (
-          <button
-            type="button"
-            className="cursor-pointer text-body-sm text-indigo-ink underline"
-            onClick={() => onChange(id, null)}
-          >
-            Remove
-          </button>
-        )}
       </div>
     </div>
   );

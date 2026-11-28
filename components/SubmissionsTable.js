@@ -1,40 +1,70 @@
-// All submissions with their current status and next action. Tax identifiers
-// arrive from the server already masked. A table on wide screens, a list on phones.
+// Submissions with their status and next action. Tax identifiers arrive from the
+// server already masked. A table on wide screens, a list on phones.
+"use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { StatusBadge } from "@/components/Badge";
+import Icon from "@/components/Icon";
 import { formatDateTime } from "@/lib/client/format";
 
 const name = (item) => item.legalName || "Unnamed vendor";
+const nextAction = (item) => item.nextAction ?? "Run verification";
+
+const HEADINGS = ["Vendor", "Tax identifiers", "Status", "Next action", "Submitted"];
 
 function Table({ items }) {
+  const router = useRouter();
+  // Clicking anywhere on a row opens it; the vendor name is the link for keyboard
+  // users and for opening in a new tab.
+  const openRow = (event, id) => {
+    if (!event.target.closest("a")) router.push(`/submissions/${id}`);
+  };
+
   return (
     <div className="hidden overflow-x-auto lg:block">
       <table className="w-full text-left text-body-sm">
         <thead>
-          <tr className="border-b border-frost text-caption text-steel">
-            {["Reference", "Vendor", "PAN", "GSTIN", "Status", "Next action", "Submitted"].map((heading) => (
-              <th key={heading} scope="col" className="py-2 pr-4">
+          <tr className="border-b border-frost">
+            {HEADINGS.map((heading) => (
+              <th key={heading} scope="col" className="section-label px-3 py-3 first:pl-0">
                 {heading}
               </th>
             ))}
+            <th scope="col" className="w-8">
+              <span className="sr-only">Open</span>
+            </th>
           </tr>
         </thead>
         <tbody>
           {items.map((item) => (
-            <tr key={item.id} className="border-b border-frost align-top hover:bg-mist">
-              <td className="whitespace-nowrap py-3 pr-4">
-                <Link href={`/submissions/${item.id}`} className="text-indigo-ink underline">
-                  {item.referenceCode}
+            <tr
+              key={item.id}
+              onClick={(event) => openRow(event, item.id)}
+              className="group cursor-pointer border-b border-frost hover:bg-mist"
+            >
+              <td className="py-4 pr-3">
+                <Link
+                  href={`/submissions/${item.id}`}
+                  className="block text-body font-normal group-hover:text-indigo-ink"
+                >
+                  {name(item)}
                 </Link>
+                <span className="text-caption text-steel">{item.referenceCode}</span>
               </td>
-              <td className="py-3 pr-4">{name(item)}</td>
-              <td className="whitespace-nowrap py-3 pr-4">{item.pan || "—"}</td>
-              <td className="whitespace-nowrap py-3 pr-4">{item.gstin || "—"}</td>
-              <td className="py-3 pr-4">
+              <td className="whitespace-nowrap px-3 py-4">
+                <span className="block">{item.pan || "No PAN"}</span>
+                <span className="block text-caption text-steel">{item.gstin || "No GSTIN"}</span>
+              </td>
+              <td className="px-3 py-4">
                 <StatusBadge status={item.status} />
               </td>
-              <td className="py-3 pr-4">{item.nextAction ?? "Run verification"}</td>
-              <td className="whitespace-nowrap py-3">{formatDateTime(item.createdAt)}</td>
+              <td className="px-3 py-4">{nextAction(item)}</td>
+              <td className="whitespace-nowrap px-3 py-4 text-steel">
+                {formatDateTime(item.createdAt)}
+              </td>
+              <td className="py-4 text-indigo-ink">
+                <Icon name="chevron" />
+              </td>
             </tr>
           ))}
         </tbody>
@@ -45,19 +75,26 @@ function Table({ items }) {
 
 function Cards({ items }) {
   return (
-    <ul className="lg:hidden">
+    <ul className="border-t border-frost lg:hidden">
       {items.map((item) => (
-        <li key={item.id} className="border-b border-frost py-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <Link href={`/submissions/${item.id}`} className="text-body-sm text-indigo-ink underline">
-              {item.referenceCode}
-            </Link>
+        <li key={item.id} className="relative border-b border-frost py-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <Link
+                href={`/submissions/${item.id}`}
+                className="block break-words text-body font-normal after:absolute after:inset-0"
+              >
+                {name(item)}
+              </Link>
+              <span className="text-caption text-steel">
+                {item.referenceCode} · {formatDateTime(item.createdAt)}
+              </span>
+            </div>
             <StatusBadge status={item.status} />
           </div>
-          <p className="mt-2 break-words text-body">{name(item)}</p>
-          <p className="mt-1 text-body-sm">{item.nextAction ?? "Run verification"}</p>
-          <p className="mt-1 text-caption text-steel">
-            PAN {item.pan || "—"} · {formatDateTime(item.createdAt)}
+          <p className="mt-2 flex items-center gap-1 text-body-sm">
+            {nextAction(item)}
+            <Icon name="chevron" className="text-indigo-ink" />
           </p>
         </li>
       ))}

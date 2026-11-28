@@ -4,7 +4,7 @@ import { ENTITY_TYPES, GST_STATES } from "@/lib/validation/reference-data";
 function Group({ title, rows }) {
   return (
     <div className="min-w-0">
-      <h3 className="text-body font-normal">{title}</h3>
+      <h3 className="section-label">{title}</h3>
       <dl className="mt-2">
         {rows.map(([label, value]) => (
           <div key={label} className="border-t border-frost py-2">

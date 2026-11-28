@@ -24,7 +24,7 @@ export default function BaselineNotice() {
   if (!missing) return null;
 
   return (
-    <p className="mt-4 max-w-3xl rounded-sm border border-midnight-ink p-4 text-body-sm" role="alert">
+    <p className="callout-alert mt-4 max-w-3xl" role="alert">
       The baseline vendor Northwind is not approved yet, so this scenario will not show its expected
       result. First load E6, submit it once (it will be approved), then come back.
     </p>

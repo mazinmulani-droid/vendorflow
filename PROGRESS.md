@@ -52,6 +52,12 @@ Changes from the plan:
 - `lib/supabase/server.js` was created now (planned for Phase 2) because the health check needs it.
 - Status colours: `design.md` forbids green/red, so outcomes will use labels, icons and indigo/navy tints.
 
+### 29 Nov 2026 — Account setup (in progress)
+- GitHub account for the project: `mazinmulani-droid`. Git remote `origin` points to `mazinmulani-droid/vendorflow`; GitHub reports "Repository not found", so nothing is pushed yet.
+- The GitHub connector in Claude is signed in as a different account (`jay-sanajay`), so it is not used.
+- `.env.local` created with random `ENCRYPTION_KEY` and `FINGERPRINT_SECRET`. `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are still empty (owner adds them).
+- The built-in browser is not signed in to GitHub, Supabase or Vercel. The owner signs in; then the repository, Supabase project, schema and deployment can be done.
+
 ## Open decisions
 - None.
 

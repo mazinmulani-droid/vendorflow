@@ -4,7 +4,9 @@ import VendorForm from "@/components/VendorForm";
 
 export const metadata = { title: "New vendor" };
 
-export default function SubmitPage() {
+export default async function SubmitPage({ searchParams }) {
+  const { scenario, at } = await searchParams;
+
   return (
     <>
       <PageHeader
@@ -12,7 +14,7 @@ export default function SubmitPage() {
         title="Submit a vendor for onboarding"
         description="Fill in the details or load a sample. Verification starts as soon as you submit."
       />
-      <VendorForm />
+      <VendorForm initialScenario={scenario} requestedAt={at} />
     </>
   );
 }

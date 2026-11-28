@@ -2,15 +2,17 @@
 // recent runs. Everything shown is read from the database through our API.
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
+import LiveIndicator from "@/components/LiveIndicator";
 import RecentRuns from "@/components/RecentRuns";
 import StatsCards from "@/components/StatsCards";
 import SubmissionsTable from "@/components/SubmissionsTable";
-import { countByFilter, filterSubmissions, FILTERS } from "@/lib/client/dashboard";
+import { countByFilter, filterSubmissions, FILTERS, newIds } from "@/lib/client/dashboard";
 
 const PAGE_SIZE = 10;
 const RUNS_SHOWN = 6;
+const REFRESH_MS = 20_000;
 
 async function read(path) {
   const response = await fetch(path, { cache: "no-store" });
@@ -45,11 +47,15 @@ export default function Dashboard() {
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [allRuns, setAllRuns] = useState(false);
+  const [fresh, setFresh] = useState([]); // submissions that appeared since the last refresh
+  const previous = useRef(null);
 
   const fetchAll = useCallback(async () => {
     try {
       const [list, recent] = await Promise.all([read("/api/submissions"), read("/api/runs")]);
-      setData({ submissions: list.submissions, runs: recent.runs });
+      setFresh(newIds(previous.current, list.submissions));
+      previous.current = list.submissions;
+      setData({ submissions: list.submissions, runs: recent.runs, updatedAt: Date.now() });
       setError("");
     } catch (failure) {
       setError(failure.message);
@@ -62,6 +68,17 @@ export default function Dashboard() {
       await fetchAll();
     }
     start();
+
+    // Refresh now and then, but only while someone can see the page.
+    const refreshIfVisible = () => {
+      if (!document.hidden) fetchAll();
+    };
+    const timer = setInterval(refreshIfVisible, REFRESH_MS);
+    document.addEventListener("visibilitychange", refreshIfVisible);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refreshIfVisible);
+    };
   }, [fetchAll]);
 
   function refresh() {
@@ -117,6 +134,9 @@ export default function Dashboard() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="text-heading">Submissions</h2>
+              <div className="mt-2">
+                <LiveIndicator key={data.updatedAt} updatedAt={data.updatedAt} offline={Boolean(error)} />
+              </div>
               <p className="mt-2 text-body-sm text-steel" role="status">
                 {matching.length === 0
                   ? "Nothing to show"
@@ -163,7 +183,7 @@ export default function Dashboard() {
           )}
           <div className="mt-6">
             {visible.length > 0 ? (
-              <SubmissionsTable items={visible} />
+              <SubmissionsTable items={visible} fresh={fresh} />
             ) : (
               <p className="callout">
                 {data.submissions.length === 0

@@ -228,8 +228,25 @@ Test results:
 - Fixed during testing: content could stay invisible in a background tab; the phone submit bar was hidden while choosing a sample; a failed run counted its failed stage as finished.
 - The redesign is committed locally and not deployed. It has not been tested on the live site, or in Safari or Firefox.
 
+### 29 Nov 2026 — Interactive features (frontend only)
+Researched interaction guidance first (feedback over decoration, field-level validation, announced changes, reduced motion, command menu). The sources were secondary articles.
+
+Added:
+- Home: "Try the rules live" (real rule code in the browser) and a clickable nine-stage explorer.
+- Command menu (Cmd/Ctrl+K): pages, demo loading, submission search.
+- Form: live hints for PAN, GSTIN, IFSC and account confirmation; name-match gauge.
+- Run screen: elapsed time, timeline filling as stages finish, progress in the tab title, notice when finished.
+- Dashboard: rolling totals, refresh every 20 s while visible, "updated … ago", highlight for new submissions.
+
+Test results:
+- Vitest: 321 of 321 passed (25 files). ESLint: no problems. Production build: passed. No API, rule, database or script files changed.
+- Browser (local app): every feature above exercised, including a full E4a run and an automatic refresh that highlighted a new submission; no sideways scrolling at 320, 375 and 1280 px; no console or server errors.
+- Fixed during testing: phone header took three rows; vendor references were cut off in the phone command menu.
+- Not tested: live site, Safari, Firefox, a screen reader, reduced-motion mode.
+- Note: each open dashboard now requests the list every 20 s.
+
 ## Open decisions
-- Deploy the redesign?
+- Deploy the redesign and interactive features?
 - Reset the demo data? (Permanently deletes all test submissions and files.)
 
 ## Known issues

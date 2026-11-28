@@ -1,6 +1,21 @@
 // Shown beside the stages while a run is in progress (or if it failed). The bar
 // counts only the stages the server has actually finished.
+"use client";
+import { useEffect, useState } from "react";
 import Icon from "@/components/Icon";
+
+// Real time since this panel appeared.
+function Elapsed() {
+  const [milliseconds, setMilliseconds] = useState(0);
+
+  useEffect(() => {
+    const started = Date.now();
+    const timer = setInterval(() => setMilliseconds(Date.now() - started), 100);
+    return () => clearInterval(timer);
+  }, []);
+
+  return <span>{(milliseconds / 1000).toFixed(1)} s elapsed</span>;
+}
 
 export default function RunProgress({ run }) {
   const total = run.stages.length;
@@ -40,8 +55,11 @@ export default function RunProgress({ run }) {
           style={{ width: `${(done / total) * 100}%` }}
         />
       </div>
-      <p className="mt-2 text-caption text-steel">
-        {done} of {total} stages finished
+      <p className="mt-2 flex justify-between gap-3 text-caption text-steel">
+        <span>
+          {done} of {total} stages finished
+        </span>
+        {!failed && <Elapsed />}
       </p>
     </section>
   );

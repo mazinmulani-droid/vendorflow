@@ -2,9 +2,11 @@
 // correct details: finding what is wrong is the job of the verification process.
 "use client";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FileField, SelectField, TextField } from "@/components/FormFields";
+import NameMatchMeter from "@/components/NameMatchMeter";
 import ScenarioPicker from "@/components/ScenarioPicker";
+import { fieldHint, nameMatchPreview } from "@/lib/client/live-checks";
 import { buildScenario, SCENARIOS } from "@/lib/samples/scenarios";
 import { checkSelectedFiles } from "@/lib/client/upload-limits";
 import { sampleFile } from "@/lib/samples/files";
@@ -92,7 +94,8 @@ async function sendSubmission(values, files) {
   return body;
 }
 
-export default function VendorForm() {
+// initialScenario: a demo named in the page address (from the command menu).
+export default function VendorForm({ initialScenario, requestedAt }) {
   const router = useRouter();
   const [values, setValues] = useState(EMPTY);
   const [files, setFiles] = useState({});
@@ -118,6 +121,18 @@ export default function VendorForm() {
     setError("");
   }
 
+  useEffect(() => {
+    if (!SCENARIOS.some((scenario) => scenario.key === initialScenario)) return;
+    async function load() {
+      await Promise.resolve(); // apply after the page has appeared
+      const sample = loadScenario(initialScenario);
+      setValues(sample.values);
+      setFiles(sample.files);
+      setError("");
+    }
+    load();
+  }, [initialScenario, requestedAt]);
+
   async function submit(event) {
     event.preventDefault();
     const problem = checkSelectedFiles(files);
@@ -135,6 +150,7 @@ export default function VendorForm() {
   }
 
   const field = (name) => ({ id: name, value: values[name], onChange: setValue });
+  const checked = (name) => ({ ...field(name), live: fieldHint(name, values) });
   const loaded = SCENARIOS.find((scenario) => scenario.key === values.scenarioKey);
 
   // The samples sit inside the form so the bottom bar is in view while choosing one.
@@ -159,11 +175,11 @@ export default function VendorForm() {
         </Grid>
       </Section>
 
-      <Section title="Tax" description="PAN and GST registration. These are cross-checked.">
+      <Section title="Tax" description="PAN and GST registration. Hints appear as you type; the server decides.">
         <Grid>
-          <TextField label="PAN" hint="10 characters, as on the PAN card" {...field("pan")} />
+          <TextField label="PAN" hint="10 characters, as on the PAN card" {...checked("pan")} />
           <SelectField label="GST registered?" options={YES_NO} {...field("gstRegistered")} />
-          <TextField label="GSTIN" hint="15 characters, if GST registered" wide {...field("gstin")} />
+          <TextField label="GSTIN" hint="15 characters, if GST registered" wide {...checked("gstin")} />
         </Grid>
       </Section>
 
@@ -171,7 +187,7 @@ export default function VendorForm() {
         <Grid>
           <TextField label="Account holder name" wide {...field("bankAccountHolder")} />
           <TextField label="Bank name" {...field("bankName")} />
-          <TextField label="IFSC code" {...field("ifsc")} />
+          <TextField label="IFSC code" {...checked("ifsc")} />
           <TextField
             label="Account number"
             inputMode="numeric"
@@ -181,8 +197,9 @@ export default function VendorForm() {
           <TextField
             label="Confirm account number"
             inputMode="numeric"
-            {...field("confirmAccountNumber")}
+            {...checked("confirmAccountNumber")}
           />
+          <NameMatchMeter preview={nameMatchPreview(values)} />
         </Grid>
       </Section>
 

@@ -12,7 +12,7 @@ const nextAction = (item) => item.nextAction ?? "Run verification";
 
 const HEADINGS = ["Vendor", "Tax identifiers", "Status", "Next action", "Submitted"];
 
-function Table({ items }) {
+function Table({ items, fresh }) {
   const router = useRouter();
   // Clicking anywhere on a row opens it; the vendor name is the link for keyboard
   // users and for opening in a new tab.
@@ -40,7 +40,9 @@ function Table({ items }) {
             <tr
               key={item.id}
               onClick={(event) => openRow(event, item.id)}
-              className="group cursor-pointer border-b border-frost hover:bg-mist"
+              className={`group cursor-pointer border-b border-frost hover:bg-mist ${
+                fresh.includes(item.id) ? "row-new" : ""
+              }`}
             >
               <td className="py-4 pr-3">
                 <Link
@@ -63,7 +65,7 @@ function Table({ items }) {
                 {formatDateTime(item.createdAt)}
               </td>
               <td className="py-4 text-indigo-ink">
-                <Icon name="chevron" />
+                <Icon name="chevron" className="transition-transform group-hover:translate-x-1" />
               </td>
             </tr>
           ))}
@@ -73,11 +75,14 @@ function Table({ items }) {
   );
 }
 
-function Cards({ items }) {
+function Cards({ items, fresh }) {
   return (
     <ul className="border-t border-frost lg:hidden">
       {items.map((item) => (
-        <li key={item.id} className="relative border-b border-frost py-4">
+        <li
+          key={item.id}
+          className={`relative border-b border-frost py-4 ${fresh.includes(item.id) ? "row-new" : ""}`}
+        >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <Link
@@ -102,11 +107,11 @@ function Cards({ items }) {
   );
 }
 
-export default function SubmissionsTable({ items }) {
+export default function SubmissionsTable({ items, fresh = [] }) {
   return (
     <>
-      <Table items={items} />
-      <Cards items={items} />
+      <Table items={items} fresh={fresh} />
+      <Cards items={items} fresh={fresh} />
     </>
   );
 }

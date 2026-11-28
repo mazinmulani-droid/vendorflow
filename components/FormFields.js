@@ -1,21 +1,24 @@
 // Labelled form controls with the same look.
+import FieldHint from "@/components/FieldHint";
 import Icon from "@/components/Icon";
 
-function Field({ id, label, hint, wide, children }) {
+// live: undefined for ordinary fields, otherwise the instant feedback (or null).
+function Field({ id, label, hint, wide, live, children }) {
   return (
     <div className={`min-w-0 ${wide ? "sm:col-span-2" : ""}`}>
       <label htmlFor={id} className="text-body-sm font-normal">
         {label}
       </label>
       <div className="mt-1">{children}</div>
-      {hint && <p className="mt-1 text-caption text-steel">{hint}</p>}
+      {live !== undefined && <FieldHint hint={live} />}
+      {hint && !live && <p className="mt-1 text-caption text-steel">{hint}</p>}
     </div>
   );
 }
 
-export function TextField({ id, label, hint, wide, value, onChange, ...input }) {
+export function TextField({ id, label, hint, wide, live, value, onChange, ...input }) {
   return (
-    <Field id={id} label={label} hint={hint} wide={wide}>
+    <Field id={id} label={label} hint={hint} wide={wide} live={live}>
       <input
         id={id}
         name={id}

@@ -52,6 +52,8 @@ npm run samples                   # regenerate public/samples documents
 - A filled primary button is paired with a ghost button (`.btn-primary`, `.btn-ghost`); `.btn-small` is the quiet third level. Shared styles (`.field`, `.callout`, `.link`, `.skeleton`) are in `app/globals.css`.
 - Pages start with `components/PageHeader.js`. The submission page shows the stage timeline beside the decision (decision first on phones).
 - Entry animations must start partly visible: background tabs pause animations.
+- Motion only reflects real state (a finished stage, an arrived record, a typed value). Never animate pretend progress.
+- Live hints (`lib/client/live-checks.js`) reuse the server's rule code and are advice only; the command menu logic is in `lib/client/commands.js`.
 - **Status without extra colours:** Approved / Pending / Rejected and BLOCK / FIX / REVIEW must be told apart by text label + line icon + the allowed indigo/navy/tint styles. Never by colour alone.
 - Slate and steel are for labels and single sentences; paragraphs use midnight ink.
 - It is a style reference only: never use Stripe's name or logo in the app.

@@ -78,7 +78,12 @@ export default function StageCard({ stage, isLast }) {
   return (
     <li className="relative grid grid-cols-[32px_1fr] gap-x-4 pb-6 last:pb-0">
       {/* The line joining one stage to the next */}
-      {!isLast && <span className="absolute bottom-0 left-4 top-8 w-px bg-frost" aria-hidden="true" />}
+      {!isLast && (
+        <span className="absolute bottom-0 left-4 top-8 w-px bg-frost" aria-hidden="true">
+          {/* Fills in once the server reports this stage finished */}
+          {finished && <span className="fill-down block h-full w-px bg-indigo-ink" />}
+        </span>
+      )}
       <Marker stage={stage} />
 
       <div className="min-w-0">

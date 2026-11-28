@@ -1,5 +1,6 @@
 // Large totals by outcome, with no card around them. Selecting one filters the
 // table below.
+import CountUp from "@/components/CountUp";
 import { FILTERS } from "@/lib/client/dashboard";
 
 export default function StatsCards({ counts, selected, onSelect }) {
@@ -17,7 +18,9 @@ export default function StatsCards({ counts, selected, onSelect }) {
                 active ? "border-indigo-ink bg-mist" : "border-transparent"
               }`}
             >
-              <span className="block text-heading-lg md:text-display">{counts[filter]}</span>
+              <span className="block text-heading-lg md:text-display">
+                <CountUp value={counts[filter]} />
+              </span>
               <span className={`mt-2 block text-body-sm ${active ? "text-indigo-ink" : "text-steel"}`}>
                 {filter === "all" ? "All submissions" : label}
               </span>

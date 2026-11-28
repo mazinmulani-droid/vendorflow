@@ -10,6 +10,7 @@ import Icon from "@/components/Icon";
 import RunHistory from "@/components/RunHistory";
 import RunView from "@/components/RunView";
 import SubmittedDetails from "@/components/SubmittedDetails";
+import Toast from "@/components/Toast";
 import { followRun } from "@/lib/client/follow-run";
 import { formatDateTime } from "@/lib/client/format";
 import { fromSavedRun } from "@/lib/client/run-state";
@@ -61,6 +62,8 @@ export default function SubmissionView({ id, autoRun }) {
   const [runError, setRunError] = useState("");
   const [chosenRunId, setChosenRunId] = useState(null); // an earlier run picked from history
   const autoStarted = useRef(false);
+  const [toast, setToast] = useState(null);
+  const closeToast = useCallback(() => setToast(null), []);
 
   const load = useCallback(async () => {
     try {
@@ -79,8 +82,12 @@ export default function SubmissionView({ id, autoRun }) {
       setBusy(true);
       setRunError("");
       setChosenRunId(null);
+      setToast(null);
       try {
-        await followRun({ submissionId: id, previousRunNumber, onUpdate: setLiveRun });
+        const finished = await followRun({ submissionId: id, previousRunNumber, onUpdate: setLiveRun });
+        if (finished.decision) {
+          setToast({ decision: finished.decision, text: `Verification finished. ${finished.nextAction}.` });
+        }
       } catch (error) {
         setRunError(error.message);
         setLiveRun(null);
@@ -103,6 +110,20 @@ export default function SubmissionView({ id, autoRun }) {
     }
     start();
   }, [id, autoRun, load, router, verify]);
+
+  // The browser tab shows progress, so you can look elsewhere while it runs.
+  const watched = busy ? liveRun : null;
+  const progress = watched?.stages.filter((stage) => stage.durationMs !== null).length;
+  const name = data?.submission.legalName || "Submission";
+
+  useEffect(() => {
+    const status = busy
+      ? `(${progress ?? 0}/9) Verifying`
+      : toast
+        ? `${toast.decision[0].toUpperCase()}${toast.decision.slice(1)}`
+        : null;
+    document.title = status ? `${status} · ${name} — VendorFlow` : `${name} — VendorFlow`;
+  }, [busy, progress, toast, name]);
 
   if (loadError && !data) {
     return (
@@ -181,6 +202,8 @@ export default function SubmissionView({ id, autoRun }) {
           )}
         </div>
       </section>
+
+      <Toast toast={toast} onClose={closeToast} />
 
       {shown ? (
         <RunView run={shown} />

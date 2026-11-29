@@ -100,6 +100,7 @@ export default function VendorForm({ initialScenario, requestedAt }) {
   const [values, setValues] = useState(EMPTY);
   const [files, setFiles] = useState({});
   const [sending, setSending] = useState(false);
+  const [savedAs, setSavedAs] = useState(""); // reference code once the server has saved it
   const [error, setError] = useState("");
 
   const setValue = (name, value) => setValues((current) => ({ ...current, [name]: value }));
@@ -141,7 +142,9 @@ export default function VendorForm({ initialScenario, requestedAt }) {
     setSending(true);
     setError("");
     try {
-      const { id } = await sendSubmission(values, files);
+      const { id, referenceCode } = await sendSubmission(values, files);
+      // Say so at once: on a slow connection the next page can take a while.
+      setSavedAs(referenceCode);
       router.push(`/submissions/${id}?run=1`);
     } catch (failure) {
       setError(failure.message || "The submission could not be sent. Check your connection.");
@@ -240,7 +243,12 @@ export default function VendorForm({ initialScenario, requestedAt }) {
           )}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="min-w-0 text-body-sm" role="status">
-              {loaded ? (
+              {savedAs ? (
+                <>
+                  <span className="tag mr-2">Saved</span>
+                  {savedAs} is saved. Opening the verification run…
+                </>
+              ) : loaded ? (
                 <>
                   <span className="tag mr-2">{loaded.code}</span>
                   {loaded.title}
@@ -251,7 +259,7 @@ export default function VendorForm({ initialScenario, requestedAt }) {
             </p>
             <div className="flex flex-wrap gap-2">
               <button type="submit" disabled={sending} className="btn-primary btn-compact">
-                {sending ? "Saving…" : "Submit and verify"}
+                {savedAs ? "Opening…" : sending ? "Saving…" : "Submit and verify"}
               </button>
               <button type="button" className="btn-ghost btn-compact" onClick={clearForm}>
                 Clear form

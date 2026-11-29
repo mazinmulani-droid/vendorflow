@@ -12,7 +12,7 @@ Deadline: **30 Nov 2026, 11:59 PM IST**
 | 4 | Submission form & live run view (happy path E2E) | ✅ Done (29 Nov) |
 | 5 | Dashboard, run history, rules page | ✅ Done (29 Nov) |
 | 6 | Edge cases, samples, seed, production acceptance | ✅ Done (29 Nov) — **build complete** |
-| 7 | Polish, README, demo video | ⬜ (polish is optional; the video and submission are required) |
+| 7 | Polish, README, demo video | 🟨 Polish done and deployed. Demo video and submission still to do |
 
 ## Phase 0 exit checklist
 
@@ -245,9 +245,26 @@ Test results:
 - Not tested: live site, Safari, Firefox, a screen reader, reduced-motion mode.
 - Note: each open dashboard now requests the list every 20 s.
 
+### 30 Nov 2026 — Final polish, cleanup and full review
+UI polish (frontend only, within `design.md`):
+- Page headers sit on a faint "ledger" grid with a soft violet wash in one corner (hairlines and tints, no blur or shadow).
+- Home header shows key figures (9 stages, 33 rules, every decision explained); dashboard has an outcome-mix bar with a legend.
+- Sections ease in as they scroll into view (never hidden; off under reduced motion); decision card has an accent line in the outcome's tone.
+- After saving, the form says "VF-… is saved. Opening the verification run…" so a slow connection does not look broken.
+
+Cleanup: removed an unused duplicate `.claude/launch.json` from the project and all temporary scratch files. No unused modules were found. Tests, scripts and sample files are kept: they are used.
+
+Review of Phases 0–6 (all deployed to https://vendorflow-lemon.vercel.app):
+- Vitest: 323 of 323 passed (25 files). ESLint: no problems. Production build: passed. `check:setup`: all PASS.
+- Live acceptance script: 36 of 36 passed.
+- All eight scenarios submitted through the live form: HP Approved, E1 Pending (R-FMT-05, R-DOC-01; two numbered corrections), E2 Rejected (R-XF-01), E3 Rejected (R-DUP-02; vague vendor message), E4a Pending (R-NM-04; gauge 47%), E4b Approved (proprietor note), E5 Pending (R-DOC-02), E6 Rejected (already onboarded as VF-00005). No console errors.
+- No sideways scrolling at 375 and 1280 px.
+
+Issue found during live testing:
+- Twice the form took over 10 s to open the run page after saving. Measured cause: this computer's network (vercel.com itself took up to 60 s; ping rose from ~45 ms to ~900 ms), not the app. One submission (VF-00066) was saved but never verified because the test moved on. Mitigation: the saved message above.
+
 ## Open decisions
-- Deploy the redesign and interactive features?
-- Reset the demo data? (Permanently deletes all test submissions and files.)
+- Reset the demo data before recording? (Permanently deletes all test submissions and files; the baseline vendor is then recreated.)
 
 ## Known issues
 - The Browser pane could not copy to the system clipboard; the owner copied the Supabase key from Chrome.

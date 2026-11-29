@@ -50,6 +50,7 @@ npm run samples                   # regenerate public/samples documents
 - Font is Inter Tight (the listed substitute for sohne-var), weight 300; 400 for small UI text; 600 only for the wordmark.
 - 4px radius everywhere (pills only for tags). No shadows. No green, red or orange.
 - A filled primary button is paired with a ghost button (`.btn-primary`, `.btn-ghost`); `.btn-small` is the quiet third level. Shared styles (`.field`, `.callout`, `.link`, `.skeleton`) are in `app/globals.css`.
+- Logo: `components/Logo.js` (stacked chevrons, light to deep indigo, plus the 600-weight wordmark). Favicon `app/icon.svg`; standalone files in `public/brand/`.
 - Pages start with `components/PageHeader.js`. The submission page shows the stage timeline beside the decision (decision first on phones).
 - Entry animations must start partly visible: background tabs pause animations.
 - Motion only reflects real state (a finished stage, an arrived record, a typed value). Never animate pretend progress.

@@ -337,6 +337,20 @@
     transform: translateX(2px);
   }
 
+  /* Logo: on hover the chevrons settle towards the decision line. */
+  .logo-chevron {
+    transition: transform 220ms ease-out;
+  }
+
+  .logo-link:hover .logo-chevron:nth-child(1) {
+    transform: translateY(2px);
+  }
+
+  .logo-link:hover .logo-chevron:nth-child(2) {
+    transform: translateY(1px);
+    transition-delay: 40ms;
+  }
+
   /* The command menu: a centred box over a dimmed page */
   .command-menu {
     margin: 12vh auto auto;

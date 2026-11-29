@@ -263,7 +263,15 @@ Review of Phases 0–6 (all deployed to https://vendorflow-lemon.vercel.app):
 Issue found during live testing:
 - Twice the form took over 10 s to open the run page after saving. Measured cause: this computer's network (vercel.com itself took up to 60 s; ping rose from ~45 ms to ~900 ms), not the app. One submission (VF-00066) was saved but never verified because the test moved on. Mitigation: the saved message above.
 
+### 30 Nov 2026 — New logo
+- Chosen concept: stacked chevrons (layers of review narrowing to one indigo decision), in lavender, amethyst and indigo from `design.md`.
+- `components/Logo.js` pairs the mark with the "VendorFlow" wordmark (Inter Tight 600, tightened tracking), used in the header and footer; the chevrons settle slightly on hover.
+- Favicon `app/icon.svg`: white chevrons on indigo. Standalone files: `public/brand/vendorflow-mark.svg`, `vendorflow-icon.svg`, `vendorflow-logo.svg`.
+- Tests 323 of 323, lint and build passed. Checked in the browser at 320, 375, 900 and 1280 px and the favicon at 64, 32 and 16 px; no console errors. No other components changed.
+- Committed locally; not yet deployed.
+
 ## Open decisions
+- Deploy the new logo?
 - Reset the demo data before recording? (Permanently deletes all test submissions and files; the baseline vendor is then recreated.)
 
 ## Known issues

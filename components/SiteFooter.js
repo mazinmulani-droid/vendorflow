@@ -1,5 +1,6 @@
 // Footer band: what the app is, where to go, and plainly what it does not verify.
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import { RULES_VERSION } from "@/lib/constants";
 
 const PAGES = [
@@ -13,7 +14,7 @@ export default function SiteFooter() {
     <footer className="border-t border-frost bg-mist">
       <div className="page-column grid gap-8 py-12 md:grid-cols-[2fr_1fr_2fr]">
         <div>
-          <p className="text-body-lg font-wordmark">VendorFlow</p>
+          <Logo size="sm" />
           <p className="mt-2 max-w-sm text-body-sm">
             Vendor onboarding from submission to an explained decision. A case-study demonstration
             that uses synthetic data.

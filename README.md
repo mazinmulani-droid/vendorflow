@@ -2,7 +2,7 @@
 
 A vendor submits company, tax, bank and document details. The server runs rule-based checks stage by stage and returns **Approved**, **Pending** or **Rejected** with the reasons.
 
-**Live demo: https://vendorflow-lemon.vercel.app**
+**Live demo: https://onramp-vendors.vercel.app**
 
 **Current state: build complete (Phases 0–6) and polished.** Submit a vendor, watch each verification stage run, and see the decision and drafted vendor message. The dashboard shows every submission and run, and the rules page explains the decisions. Tested on the live site: [docs/ACCEPTANCE_TESTS.md](docs/ACCEPTANCE_TESTS.md). See [PROGRESS.md](PROGRESS.md).
 

@@ -5,7 +5,7 @@ Deadline: **30 Nov 2026, 11:59 PM IST**
 | Phase | Name | Status |
 |---|---|---|
 | — | Planning & architecture | ✅ Done (29 Nov), approved |
-| 0 | Project setup & first deploy | ✅ Done (29 Nov) — live at https://vendorflow-lemon.vercel.app |
+| 0 | Project setup & first deploy | ✅ Done (29 Nov) — live now at https://onramp-vendors.vercel.app |
 | 1 | Validation engine + unit tests | ✅ Done (29 Nov) |
 | 2 | Data layer & intake API | ✅ Done (29 Nov) |
 | 3 | Pipeline runner & streaming run API | ✅ Done and tested on the live site (29 Nov) |
@@ -279,8 +279,13 @@ Issue found during live testing:
 - Deployed 29 Nov: the live site shows the new name, logo, tab icon and sample files; pages and health check OK; no console errors.
 - Dates of the two entries above corrected from 30 Nov to 29 Nov.
 
+### 29 Nov 2026 — New web address
+- Added `onramp-vendors.vercel.app` to the Vercel project's Production (`onramp.vercel.app` is taken). Submit this link: https://onramp-vendors.vercel.app
+- The old `vendorflow-lemon.vercel.app` stays connected, with no redirect, so earlier links keep working.
+- Both addresses: dashboard, form, rules page, health check, run list and a sample file all returned 200.
+
 ## Open decisions
-- Also rename the folder, GitHub repository, live address and `VF-` codes?
+- Also rename the folder, GitHub repository and `VF-` codes?
 - Reset the demo data before recording? (Permanently deletes all test submissions and files; the baseline vendor is then recreated.)
 
 ## Known issues

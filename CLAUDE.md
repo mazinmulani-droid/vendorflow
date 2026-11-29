@@ -58,7 +58,7 @@ npm run samples                   # regenerate public/samples documents
 - **Status without extra colours:** Approved / Pending / Rejected and BLOCK / FIX / REVIEW must be told apart by text label + line icon + the allowed indigo/navy/tint styles. Never by colour alone.
 - Slate and steel are for labels and single sentences; paragraphs use midnight ink.
 - It is a style reference only: never use Stripe's name or logo in the app.
-- The product is **Onramp** (renamed from VendorFlow, 29 Nov 2026). The folder, GitHub repository and live address still say `vendorflow`, and reference codes still start `VF-`. A company at onramp.ai sells vendor onboarding software: this is an unaffiliated demo, so keep the logo distinct from theirs.
+- The product is **Onramp** (renamed from VendorFlow, 29 Nov 2026). The live address is https://onramp-vendors.vercel.app (the older vendorflow-lemon.vercel.app still works). The folder and GitHub repository still say `vendorflow`, and reference codes still start `VF-`. A company at onramp.ai sells vendor onboarding software: this is an unaffiliated demo, so keep the logo distinct from theirs.
 - Where `design.md` disagrees with itself (its prompt example says pill-shaped primary button), the 4px rule wins.
 
 ## Architecture rules
@@ -104,7 +104,7 @@ DEMO_STAGE_DELAY_MS=500          # visible pacing between stages; 0 to disable
 1. Work only on the current phase in `PROJECT_PLAN.md` §10. Don't build ahead.
 2. Write/extend tests alongside the code. Run `npm test` and `npm run build`; fix every failure.
 3. Update `PROGRESS.md` (done, test results, known issues, next).
-4. Commit with a clear message (`Phase N: …`). Don't push or deploy without the owner's go-ahead unless the phase says to. **A push to `main` deploys to production** (https://vendorflow-lemon.vercel.app), so run tests and the build first.
+4. Commit with a clear message (`Phase N: …`). Don't push or deploy without the owner's go-ahead unless the phase says to. **A push to `main` deploys to production** (https://onramp-vendors.vercel.app), so run tests and the build first.
 5. Summarise what was completed, explain new files simply, and say what's next.
 
 Prefer a complete working app over extra features. If time runs short, cut Phase 7 items first.

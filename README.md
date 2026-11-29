@@ -1,4 +1,4 @@
-# VendorFlow — Automated Vendor Onboarding Platform
+# Onramp — Automated Vendor Onboarding Platform
 
 A vendor submits company, tax, bank and document details. The server runs rule-based checks stage by stage and returns **Approved**, **Pending** or **Rejected** with the reasons.
 

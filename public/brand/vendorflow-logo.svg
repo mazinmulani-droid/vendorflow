@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 40">
-  <g fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 4)">
-    <path d="M6 7L16 13.5L26 7" stroke="#b9b9f9" />
-    <path d="M6 13L16 19.5L26 13" stroke="#7f71e6" />
-    <path d="M6 19L16 25.5L26 19" stroke="#533afd" />
-  </g>
-  <text x="40" y="28.5" fill="#061b31" font-family="'Inter Tight', Inter, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" letter-spacing="-0.78">VendorFlow</text>
-</svg>

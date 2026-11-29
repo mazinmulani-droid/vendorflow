@@ -1,4 +1,4 @@
-# VendorFlow — Validation & Decision Rules
+# Onramp — Validation & Decision Rules
 
 Rules version: **2026.11-v1** (stored on every run as `rules_version`).
 If you change a rule in code, change it here too and bump the version.

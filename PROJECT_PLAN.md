@@ -1,4 +1,4 @@
-# VendorFlow — Project Plan
+# Onramp — Project Plan
 
 **Automated Vendor Onboarding Platform** · Zamp AI Solutions Analyst case study · PS-2 (Vendor onboarding — from submission to approval)
 
@@ -8,9 +8,9 @@ Status: **Approved 29 Nov 2026.** Progress is tracked in `PROGRESS.md`. Visual d
 
 ## 1. What the guide actually requires
 
-I read the whole Candidate Guide (7 pages). Every requirement that affects what we build is listed below, with how VendorFlow meets it.
+I read the whole Candidate Guide (7 pages). Every requirement that affects what we build is listed below, with how Onramp meets it.
 
-| # | Requirement (from the guide) | How VendorFlow meets it |
+| # | Requirement (from the guide) | How Onramp meets it |
 |---|---|---|
 | G1 | "A working automated process — live and runnable", "not a mockup or a dashboard that simulates one" | Real Next.js API routes run a verification pipeline against data stored in Supabase. Every stage result comes from code that actually ran. |
 | G2 | Accepts real input (a form submission, JSON…), runs your logic, produces a real output | Vendor form with document uploads → pipeline → Approved / Pending / Rejected decision + follow-up message, all saved to the database. |

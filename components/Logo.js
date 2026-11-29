@@ -1,13 +1,12 @@
-// The VendorFlow logo. The mark is three chevrons, light to deep indigo:
-// layers of review narrowing to one decision. It sits beside the wordmark,
-// sized so the chevrons' stroke matches the weight of the letters.
-// Pure SVG, so it stays sharp at any size.
+// The Onramp logo. The mark is a side road merging into the main road, which
+// ends in an arrow: a new vendor joining the approved list. It sits beside the
+// wordmark. Pure SVG, so it stays sharp at any size.
 
-// [path, colour class] from top (lightest) to bottom (the decision).
-const CHEVRONS = [
-  ["M6 7L16 13.5L26 7", "stroke-lavender-border"],
-  ["M6 13L16 19.5L26 13", "stroke-amethyst-edge"],
-  ["M6 19L16 25.5L26 19", "stroke-indigo-ink"],
+// [path, classes]. The side road is drawn first so the main road covers the join.
+const ROADS = [
+  ["M6 27.5C6 19.5 20 20.5 20 12.5", "stroke-amethyst-edge"],
+  ["M20 27.5V5.5", "stroke-indigo-ink"],
+  ["M14 10.5L20 4.5L26 10.5", "logo-arrow stroke-indigo-ink"],
 ];
 
 export function LogoMark({ className = "h-8 w-8" }) {
@@ -15,14 +14,14 @@ export function LogoMark({ className = "h-8 w-8" }) {
     <svg
       viewBox="0 0 32 32"
       fill="none"
-      strokeWidth="3.2"
+      strokeWidth="3.4"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
       className={`logo-mark shrink-0 ${className}`}
     >
-      {CHEVRONS.map(([d, colour]) => (
-        <path key={d} d={d} className={`logo-chevron ${colour}`} />
+      {ROADS.map(([d, classes]) => (
+        <path key={d} d={d} className={classes} />
       ))}
     </svg>
   );
@@ -43,7 +42,7 @@ export default function Logo({ size = "md" }) {
   return (
     <span className={`logo inline-flex items-center ${gap}`}>
       <LogoMark className={mark} />
-      <span className={`font-wordmark tracking-[-0.03em] text-midnight-ink ${text}`}>VendorFlow</span>
+      <span className={`font-wordmark tracking-[-0.03em] text-midnight-ink ${text}`}>Onramp</span>
     </span>
   );
 }

@@ -12,8 +12,8 @@ const interTight = Inter_Tight({
 
 export const metadata = {
   title: {
-    default: "VendorFlow — Vendor onboarding",
-    template: "%s — VendorFlow",
+    default: "Onramp — Vendor onboarding",
+    template: "%s — Onramp",
   },
   description:
     "Automated vendor onboarding: submission, local verification checks, and an explained decision.",

@@ -1,4 +1,4 @@
-# VendorFlow — Progress
+# Onramp — Progress
 
 Deadline: **30 Nov 2026, 11:59 PM IST**
 
@@ -245,7 +245,7 @@ Test results:
 - Not tested: live site, Safari, Firefox, a screen reader, reduced-motion mode.
 - Note: each open dashboard now requests the list every 20 s.
 
-### 30 Nov 2026 — Final polish, cleanup and full review
+### 29 Nov 2026 — Final polish, cleanup and full review
 UI polish (frontend only, within `design.md`):
 - Page headers sit on a faint "ledger" grid with a soft violet wash in one corner (hairlines and tints, no blur or shadow).
 - Home header shows key figures (9 stages, 33 rules, every decision explained); dashboard has an outcome-mix bar with a legend.
@@ -263,14 +263,25 @@ Review of Phases 0–6 (all deployed to https://vendorflow-lemon.vercel.app):
 Issue found during live testing:
 - Twice the form took over 10 s to open the run page after saving. Measured cause: this computer's network (vercel.com itself took up to 60 s; ping rose from ~45 ms to ~900 ms), not the app. One submission (VF-00066) was saved but never verified because the test moved on. Mitigation: the saved message above.
 
-### 30 Nov 2026 — New logo
+### 29 Nov 2026 — New logo
 - Chosen concept: stacked chevrons (layers of review narrowing to one indigo decision), in lavender, amethyst and indigo from `design.md`.
 - `components/Logo.js` pairs the mark with the "VendorFlow" wordmark (Inter Tight 600, tightened tracking), used in the header and footer; the chevrons settle slightly on hover.
 - Favicon `app/icon.svg`: white chevrons on indigo. Standalone files: `public/brand/vendorflow-mark.svg`, `vendorflow-icon.svg`, `vendorflow-logo.svg`.
 - Tests 323 of 323, lint and build passed. Checked in the browser at 320, 375, 900 and 1280 px and the favicon at 64, 32 and 16 px; no console errors. No other components changed.
-- Deployed 30 Nov: logo in header and footer, new favicon and brand files served on the live site; pages and health check OK; no console errors.
+- Deployed 29 Nov: logo in header and footer, new favicon and brand files served on the live site; pages and health check OK; no console errors.
+
+### 29 Nov 2026 — Renamed to Onramp, new Merge logo
+- The owner renamed the product from VendorFlow to Onramp and chose the "Merge" logo from five concepts: a side road merging into the main road, a new vendor joining the approved list. Earlier entries use the old name.
+- Name check: a company at onramp.ai sells vendor onboarding software (logo: striped triangle and capital letters). The owner kept the name for this demo; the new logo is deliberately different.
+- Changed: logo, favicon, brand files (`public/brand/onramp-*.svg`), hover motion (the arrow moves forward), page titles, rules page text, sample PDFs, package name and documents.
+- Not changed: folder, GitHub repository and live address (still `vendorflow`), `VF-` reference codes (a database default), rules and backend behaviour.
+- Tests 323 of 323, lint and build passed. Checked locally at 320, 375 and 1280 px and the favicon at 64, 32 and 16 px.
+- Committed locally; not yet deployed.
+- Dates of the two entries above corrected from 30 Nov to 29 Nov.
 
 ## Open decisions
+- Deploy the rename?
+- Also rename the folder, GitHub repository, live address and `VF-` codes?
 - Reset the demo data before recording? (Permanently deletes all test submissions and files; the baseline vendor is then recreated.)
 
 ## Known issues

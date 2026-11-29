@@ -1,4 +1,4 @@
-# CLAUDE.md — VendorFlow
+# CLAUDE.md — Onramp
 
 @AGENTS.md
 
@@ -6,7 +6,7 @@ Guidance for Claude Code when working in this repository.
 
 ## What this is
 
-VendorFlow is a take-home case study for the Zamp AI Solutions Analyst role (PS-2: vendor onboarding, submission → approval). A vendor submits company, tax (PAN/GSTIN), bank details and documents; a server-side pipeline runs rule-based checks stage by stage and produces **Approved / Pending / Rejected** with visible reasoning and a follow-up message.
+Onramp is a take-home case study for the Zamp AI Solutions Analyst role (PS-2: vendor onboarding, submission → approval). A vendor submits company, tax (PAN/GSTIN), bank details and documents; a server-side pipeline runs rule-based checks stage by stage and produces **Approved / Pending / Rejected** with visible reasoning and a follow-up message.
 
 **Deadline: 30 Nov 2026, 11:59 PM IST.** Deliverables: live public URL + 5-minute demo video.
 
@@ -50,7 +50,7 @@ npm run samples                   # regenerate public/samples documents
 - Font is Inter Tight (the listed substitute for sohne-var), weight 300; 400 for small UI text; 600 only for the wordmark.
 - 4px radius everywhere (pills only for tags). No shadows. No green, red or orange.
 - A filled primary button is paired with a ghost button (`.btn-primary`, `.btn-ghost`); `.btn-small` is the quiet third level. Shared styles (`.field`, `.callout`, `.link`, `.skeleton`) are in `app/globals.css`.
-- Logo: `components/Logo.js` (stacked chevrons, light to deep indigo, plus the 600-weight wordmark). Favicon `app/icon.svg`; standalone files in `public/brand/`.
+- Logo: `components/Logo.js` (a side road merging into an arrow, amethyst into indigo, plus the 600-weight wordmark). Favicon `app/icon.svg`; standalone files in `public/brand/`.
 - Pages start with `components/PageHeader.js`. The submission page shows the stage timeline beside the decision (decision first on phones).
 - Entry animations must start partly visible: background tabs pause animations.
 - Motion only reflects real state (a finished stage, an arrived record, a typed value). Never animate pretend progress.
@@ -58,6 +58,7 @@ npm run samples                   # regenerate public/samples documents
 - **Status without extra colours:** Approved / Pending / Rejected and BLOCK / FIX / REVIEW must be told apart by text label + line icon + the allowed indigo/navy/tint styles. Never by colour alone.
 - Slate and steel are for labels and single sentences; paragraphs use midnight ink.
 - It is a style reference only: never use Stripe's name or logo in the app.
+- The product is **Onramp** (renamed from VendorFlow, 29 Nov 2026). The folder, GitHub repository and live address still say `vendorflow`, and reference codes still start `VF-`. A company at onramp.ai sells vendor onboarding software: this is an unaffiliated demo, so keep the logo distinct from theirs.
 - Where `design.md` disagrees with itself (its prompt example says pill-shaped primary button), the 4px rule wins.
 
 ## Architecture rules

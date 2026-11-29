@@ -52,7 +52,7 @@ export default function RulesPage() {
             ))}
           </ol>
           <p className="callout mt-6 max-w-4xl">
-            These are local checks of format, consistency, duplicates and files. VendorFlow does not
+            These are local checks of format, consistency, duplicates and files. Onramp does not
             confirm with any government or bank service that a PAN, GSTIN or account exists, and it
             does not read what is written inside documents.
           </p>

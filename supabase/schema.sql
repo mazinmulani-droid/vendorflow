@@ -1,4 +1,4 @@
--- VendorFlow database schema
+-- Onramp database schema
 -- Run in the Supabase dashboard: SQL Editor → New query → paste → Run.
 -- Safe to run again: existing tables and data are left as they are.
 -- Design notes:

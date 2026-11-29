@@ -123,7 +123,7 @@ export default function SubmissionView({ id, autoRun }) {
       : toast
         ? `${toast.decision[0].toUpperCase()}${toast.decision.slice(1)}`
         : null;
-    document.title = status ? `${status} · ${name} — VendorFlow` : `${name} — VendorFlow`;
+    document.title = status ? `${status} · ${name} — Onramp` : `${name} — Onramp`;
   }, [busy, progress, toast, name]);
 
   if (loadError && !data) {

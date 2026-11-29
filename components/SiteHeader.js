@@ -10,7 +10,7 @@ export default function SiteHeader() {
   return (
     <header className="z-40 border-b border-frost bg-pure-white md:sticky md:top-0">
       <div className="page-column flex min-h-[76px] flex-wrap items-center gap-x-2 gap-y-2 py-3 md:gap-x-8">
-        <Link href="/" aria-label="VendorFlow home" className="logo-link">
+        <Link href="/" aria-label="Onramp home" className="logo-link">
           <Logo />
         </Link>
         <nav aria-label="Main" className="order-last flex w-full gap-4 md:order-none md:w-auto">

@@ -337,18 +337,13 @@
     transform: translateX(2px);
   }
 
-  /* Logo: on hover the chevrons settle towards the decision line. */
-  .logo-chevron {
+  /* Logo: on hover the arrow moves forward, up the road. */
+  .logo-arrow {
     transition: transform 220ms ease-out;
   }
 
-  .logo-link:hover .logo-chevron:nth-child(1) {
-    transform: translateY(2px);
-  }
-
-  .logo-link:hover .logo-chevron:nth-child(2) {
-    transform: translateY(1px);
-    transition-delay: 40ms;
+  .logo-link:hover .logo-arrow {
+    transform: translateY(-1.5px);
   }
 
   /* The command menu: a centred box over a dimmed page */

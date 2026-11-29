@@ -276,11 +276,10 @@ Issue found during live testing:
 - Changed: logo, favicon, brand files (`public/brand/onramp-*.svg`), hover motion (the arrow moves forward), page titles, rules page text, sample PDFs, package name and documents.
 - Not changed: folder, GitHub repository and live address (still `vendorflow`), `VF-` reference codes (a database default), rules and backend behaviour.
 - Tests 323 of 323, lint and build passed. Checked locally at 320, 375 and 1280 px and the favicon at 64, 32 and 16 px.
-- Committed locally; not yet deployed.
+- Deployed 29 Nov: the live site shows the new name, logo, tab icon and sample files; pages and health check OK; no console errors.
 - Dates of the two entries above corrected from 30 Nov to 29 Nov.
 
 ## Open decisions
-- Deploy the rename?
 - Also rename the folder, GitHub repository, live address and `VF-` codes?
 - Reset the demo data before recording? (Permanently deletes all test submissions and files; the baseline vendor is then recreated.)
 

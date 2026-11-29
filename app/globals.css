@@ -115,6 +115,11 @@
       animation: none !important;
       transition: none !important;
     }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 
@@ -274,6 +279,64 @@
     animation: skeleton-pulse 1.4s ease-in-out infinite;
   }
 
+  /* Page headers sit on a faint ledger grid with a soft violet wash in one
+     corner. Hairlines and tints only: no blur, no shadow. */
+  .hero-surface {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .hero-surface::before,
+  .hero-surface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* Bottom layer: the soft violet wash. */
+  .hero-surface::before {
+    background: radial-gradient(ellipse 50% 70% at 100% 0%, var(--color-periwinkle-wash), transparent 70%);
+    opacity: 0.9;
+    animation: wash 12s ease-in-out infinite alternate;
+  }
+
+  /* Top layer: the ledger grid, fading out towards the text. */
+  .hero-surface::after {
+    background-image:
+      linear-gradient(to right, var(--color-lavender-border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-lavender-border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: -1px -1px;
+    opacity: 0.5;
+    -webkit-mask-image: radial-gradient(ellipse 80% 120% at 100% 0%, #000 15%, transparent 70%);
+    mask-image: radial-gradient(ellipse 80% 120% at 100% 0%, #000 15%, transparent 70%);
+  }
+
+  /* Blocks that ease in as they scroll into view (see components/Reveal.js) */
+  .reveal {
+    opacity: 0.6;
+    transform: translateY(12px);
+    transition:
+      opacity 500ms ease-out,
+      transform 500ms ease-out;
+  }
+
+  .reveal.is-shown {
+    opacity: 1;
+    transform: none;
+  }
+
+  .btn-primary svg:last-child {
+    transition: transform 150ms ease-out;
+  }
+
+  .btn-primary:hover svg:last-child {
+    transform: translateX(2px);
+  }
+
   /* The command menu: a centred box over a dimmed page */
   .command-menu {
     margin: 12vh auto auto;
@@ -361,5 +424,11 @@
   0%,
   40% {
     background: var(--color-periwinkle-wash);
+  }
+}
+
+@keyframes wash {
+  to {
+    opacity: 0.5;
   }
 }

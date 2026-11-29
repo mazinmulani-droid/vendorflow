@@ -116,3 +116,19 @@ describe("newIds", () => {
     expect(newIds([{ id: 1 }], [{ id: 2 }, { id: 1 }])).toEqual([2]);
   });
 });
+
+describe("outcome bar", () => {
+  it("splits the total into fixed parts that add up", async () => {
+    const { outcomeShares } = await import("@/lib/client/dashboard");
+    const parts = outcomeShares({ all: 4, approved: 2, pending: 1, rejected: 1, undecided: 0 });
+
+    expect(parts.map((p) => p.key)).toEqual(["approved", "pending", "rejected", "undecided"]);
+    expect(parts.map((p) => p.percent)).toEqual([50, 25, 25, 0]);
+    expect(parts.reduce((sum, p) => sum + p.share, 0)).toBe(1);
+  });
+
+  it("is all zero when there is nothing yet", async () => {
+    const { outcomeShares } = await import("@/lib/client/dashboard");
+    expect(outcomeShares({ all: 0 }).every((p) => p.share === 0)).toBe(true);
+  });
+});

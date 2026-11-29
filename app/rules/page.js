@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { SeverityBadge, StatusBadge } from "@/components/Badge";
 import PageHeader from "@/components/PageHeader";
+import Reveal from "@/components/Reveal";
 import { PIPELINE_STAGES, RULES_VERSION } from "@/lib/constants";
 import { RULE_CATALOG } from "@/lib/rules-catalog";
 
@@ -75,25 +76,27 @@ export default function RulesPage() {
 
         <div className="min-w-0">
           {RULE_CATALOG.map(({ stage, rules }) => (
-            <section key={stage} id={stage} className="pb-12 last:pb-0">
-              <h2 className="text-heading-sm">{stageName(stage)}</h2>
-              <ul className="mt-4 border-t border-frost">
-                {rules.map(([id, text, effects]) => (
-                  <li
-                    key={id}
-                    className="grid gap-2 border-b border-frost py-3 sm:grid-cols-[96px_minmax(0,1fr)_220px] sm:items-center"
-                  >
-                    <span className="text-caption text-steel">{id}</span>
-                    <p className="text-body-sm">{text}</p>
-                    <div className="flex flex-wrap gap-2 sm:justify-end">
-                      {effects.map((effect) => (
-                        <SeverityBadge key={effect} severity={effect} />
-                      ))}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <Reveal key={stage}>
+              <section id={stage} className="pb-12">
+                <h2 className="text-heading-sm">{stageName(stage)}</h2>
+                <ul className="mt-4 border-t border-frost">
+                  {rules.map(([id, text, effects]) => (
+                    <li
+                      key={id}
+                      className="grid gap-2 border-b border-frost py-3 sm:grid-cols-[96px_minmax(0,1fr)_220px] sm:items-center"
+                    >
+                      <span className="text-caption text-steel">{id}</span>
+                      <p className="text-body-sm">{text}</p>
+                      <div className="flex flex-wrap gap-2 sm:justify-end">
+                        {effects.map((effect) => (
+                          <SeverityBadge key={effect} severity={effect} />
+                        ))}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </Reveal>
           ))}
         </div>
       </div>

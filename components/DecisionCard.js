@@ -3,11 +3,16 @@ import { SeverityBadge, StatusBadge } from "@/components/Badge";
 import { LOCAL_CHECKS_NOTICE } from "@/lib/constants";
 
 const TITLES = { approved: "Approved", pending: "Pending", rejected: "Rejected" };
+const ACCENTS = {
+  approved: "border-t-indigo-ink",
+  pending: "border-t-amethyst-edge",
+  rejected: "border-t-midnight-ink",
+};
 
 export default function DecisionCard({ run }) {
   return (
     <section
-      className="appear rounded-sm border border-lavender-border p-5 sm:p-6"
+      className={`appear rounded-sm border border-t-2 border-lavender-border p-5 sm:p-6 ${ACCENTS[run.decision]}`}
       aria-labelledby="decision-title"
     >
       <p className="section-label">Decision</p>

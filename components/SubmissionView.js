@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { StatusBadge } from "@/components/Badge";
 import DocumentList from "@/components/DocumentList";
 import Icon from "@/components/Icon";
+import Reveal from "@/components/Reveal";
 import RunHistory from "@/components/RunHistory";
 import RunView from "@/components/RunView";
 import SubmittedDetails from "@/components/SubmittedDetails";
@@ -45,10 +46,10 @@ function LoadingState() {
 function Section({ title, children }) {
   return (
     <section className="border-t border-frost">
-      <div className="page-column py-12">
+      <Reveal className="page-column py-12">
         <h2 className="text-heading-sm">{title}</h2>
         <div className="mt-6">{children}</div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -160,7 +161,7 @@ export default function SubmissionView({ id, autoRun }) {
 
   return (
     <>
-      <section className="border-b border-frost">
+      <section className="hero-surface border-b border-frost">
         <div className="page-column py-8 md:py-12">
           <Link href="/" className="link-action">
             <Icon name="back" />

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import LiveIndicator from "@/components/LiveIndicator";
+import OutcomeBar from "@/components/OutcomeBar";
+import Reveal from "@/components/Reveal";
 import RecentRuns from "@/components/RecentRuns";
 import StatsCards from "@/components/StatsCards";
 import SubmissionsTable from "@/components/SubmissionsTable";
@@ -126,6 +128,9 @@ export default function Dashboard() {
       <section aria-label="Totals by outcome" className="border-b border-frost">
         <div className="page-column">
           <StatsCards counts={countByFilter(data.submissions)} selected={status} onSelect={choose} />
+          <div className="border-t border-frost">
+            <OutcomeBar counts={countByFilter(data.submissions)} />
+          </div>
         </div>
       </section>
 
@@ -204,7 +209,7 @@ export default function Dashboard() {
       </section>
 
       <section className="border-t border-frost">
-        <div className="page-column py-12 md:py-16">
+        <Reveal className="page-column py-12 md:py-16">
           <h2 className="text-heading">Recent runs</h2>
           <div className="mt-6">
             <RecentRuns runs={runs} />
@@ -215,7 +220,7 @@ export default function Dashboard() {
               <Icon name="chevron" />
             </button>
           )}
-        </div>
+        </Reveal>
       </section>
     </>
   );

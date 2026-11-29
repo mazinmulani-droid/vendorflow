@@ -1,5 +1,6 @@
 // Footer band: what the app is, where to go, and plainly what it does not verify.
 import Link from "next/link";
+import { RULES_VERSION } from "@/lib/constants";
 
 const PAGES = [
   ["/", "Dashboard"],
@@ -37,6 +38,10 @@ export default function SiteFooter() {
             not read. Decisions come from local checks only.
           </p>
         </div>
+      </div>
+      <div className="page-column flex flex-wrap justify-between gap-2 border-t border-frost py-4 text-caption text-steel">
+        <span>Synthetic data only. Do not enter real details.</span>
+        <span>Rules version {RULES_VERSION}</span>
       </div>
     </footer>
   );

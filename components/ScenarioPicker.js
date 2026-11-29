@@ -25,10 +25,10 @@ export default function ScenarioPicker({ selected, onSelect }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => onSelect(scenario.key)}
-                className={`flex h-full w-full cursor-pointer flex-col items-start gap-3 rounded-sm border p-4 text-left transition-colors ${
+                className={`flex h-full w-full cursor-pointer flex-col items-start gap-3 rounded-sm border p-4 text-left transition-[background-color,border-color,transform] duration-150 ${
                   active
                     ? "border-indigo-ink bg-periwinkle-wash"
-                    : "border-frost hover:border-lavender-border hover:bg-mist"
+                    : "border-frost hover:-translate-y-0.5 hover:border-lavender-border hover:bg-mist"
                 }`}
               >
                 <span className="flex w-full items-center justify-between gap-2">

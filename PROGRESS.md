@@ -268,10 +268,9 @@ Issue found during live testing:
 - `components/Logo.js` pairs the mark with the "VendorFlow" wordmark (Inter Tight 600, tightened tracking), used in the header and footer; the chevrons settle slightly on hover.
 - Favicon `app/icon.svg`: white chevrons on indigo. Standalone files: `public/brand/vendorflow-mark.svg`, `vendorflow-icon.svg`, `vendorflow-logo.svg`.
 - Tests 323 of 323, lint and build passed. Checked in the browser at 320, 375, 900 and 1280 px and the favicon at 64, 32 and 16 px; no console errors. No other components changed.
-- Committed locally; not yet deployed.
+- Deployed 30 Nov: logo in header and footer, new favicon and brand files served on the live site; pages and health check OK; no console errors.
 
 ## Open decisions
-- Deploy the new logo?
 - Reset the demo data before recording? (Permanently deletes all test submissions and files; the baseline vendor is then recreated.)
 
 ## Known issues

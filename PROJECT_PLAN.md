@@ -128,6 +128,7 @@ A submission can be re-run (e.g. after a related vendor is approved), so run his
 - **PAN/GSTIN masked** in the dashboard list (`AAPC•••••K`); shown in full only on the detail page.
 - **Documents:** private storage bucket; viewing a file requests a signed URL that expires after 60 seconds.
 - **Secrets:** only in `.env.local` (git-ignored) and Vercel environment settings. `.env.example` lists names without values.
+- **Submission limit:** at most 20 new submissions a minute for all visitors together, counted in the database (`MAX_SUBMISSIONS_PER_MINUTE`).
 - **Upload limits:** PDF/PNG/JPEG only, max 2 MB per file and 4 MB per submission (Vercel caps request bodies at ~4.5 MB; production would upload straight to storage with signed upload URLs).
 
 ## 8. Page, component and file structure

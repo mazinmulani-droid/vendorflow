@@ -8,7 +8,7 @@ vi.mock("@/lib/db/repository", () => ({ getRepository: () => repository }));
 
 import { GET as getRuns } from "@/app/api/runs/route";
 import { GET as list } from "@/app/api/submissions/route";
-import { countByFilter, filterSubmissions } from "@/lib/client/dashboard";
+import { countByFilter, filterSubmissions, toCsv } from "@/lib/client/dashboard";
 import { PIPELINE_STAGES } from "@/lib/constants";
 import { createSubmission } from "@/lib/intake/create-submission";
 import { readSubmissionForm } from "@/lib/intake/read-form";
@@ -33,6 +33,19 @@ describe("dashboard filtering", () => {
     expect(filterSubmissions(items, { query: " zen " })).toEqual([items[1]]);
     expect(filterSubmissions(items, { query: "00004" })).toEqual([items[3]]);
     expect(filterSubmissions(items, { status: "approved", query: "zenith" })).toEqual([]);
+  });
+});
+
+describe("CSV download", () => {
+  it("quotes values and stops spreadsheet formulas", () => {
+    const [heading, first, second] = toCsv([
+      { referenceCode: "VF-00001", legalName: 'Tools, "A" Ltd', status: "approved" },
+      { referenceCode: "VF-00002", legalName: "=HYPERLINK(1)", status: "pending" },
+    ]).split("\r\n");
+
+    expect(heading).toMatch(/^"Reference","Vendor"/);
+    expect(first).toContain('"Tools, ""A"" Ltd"');
+    expect(second).toContain(`"'=HYPERLINK(1)"`);
   });
 });
 

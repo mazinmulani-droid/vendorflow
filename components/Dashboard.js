@@ -10,7 +10,7 @@ import Reveal from "@/components/Reveal";
 import RecentRuns from "@/components/RecentRuns";
 import StatsCards from "@/components/StatsCards";
 import SubmissionsTable from "@/components/SubmissionsTable";
-import { countByFilter, filterSubmissions, FILTERS, newIds } from "@/lib/client/dashboard";
+import { countByFilter, filterSubmissions, FILTERS, newIds, toCsv } from "@/lib/client/dashboard";
 
 const PAGE_SIZE = 10;
 const RUNS_SHOWN = 6;
@@ -21,6 +21,16 @@ async function read(path) {
   const body = await response.json();
   if (!response.ok) throw new Error(body.error ?? "Could not load the dashboard.");
   return body;
+}
+
+// Saves the rows as a file. The first character tells Excel the text is UTF-8.
+function downloadCsv(items) {
+  const url = URL.createObjectURL(new Blob(["\uFEFF", toCsv(items)], { type: "text/csv" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "submissions.csv";
+  link.click();
+  URL.revokeObjectURL(url);
 }
 
 function LoadingState() {
@@ -179,6 +189,11 @@ export default function Dashboard() {
               <button type="button" className="btn-small" onClick={refresh}>
                 {loading ? "Refreshing…" : "Refresh"}
               </button>
+              {matching.length > 0 && (
+                <button type="button" className="btn-small" onClick={() => downloadCsv(matching)}>
+                  Download CSV
+                </button>
+              )}
             </div>
           </div>
           {error && (

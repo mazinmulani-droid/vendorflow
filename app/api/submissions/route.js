@@ -1,7 +1,7 @@
 // GET  /api/submissions — list of submissions (identifiers masked) and totals.
 // POST /api/submissions — save a new submission sent as multipart form data.
 import { errorJson, json, notConfigured, serverError } from "@/lib/api/responses";
-import { MAX_REQUEST_BYTES } from "@/lib/constants";
+import { MAX_REQUEST_BYTES, MAX_SUBMISSIONS_PER_MINUTE } from "@/lib/constants";
 import { getRepository } from "@/lib/db/repository";
 import { toListItem } from "@/lib/db/submission-mapper";
 import { createSubmission } from "@/lib/intake/create-submission";
@@ -45,7 +45,13 @@ export async function POST(request) {
 
   try {
     const { fields, files } = readSubmissionForm(formData);
-    const created = await createSubmission({ fields, files, repository: getRepository() });
+    const repository = getRepository();
+    // shortcut: one limit shared by all visitors, move to a limit per user once there is a login.
+    const recent = await repository.countSubmissionsSince(new Date(Date.now() - 60_000));
+    if (recent >= MAX_SUBMISSIONS_PER_MINUTE) {
+      return errorJson("Too many submissions right now. Please try again in a minute.", 429);
+    }
+    const created = await createSubmission({ fields, files, repository });
     return json(created, 201);
   } catch (error) {
     if (error instanceof UploadError) return errorJson(error.message, error.status);

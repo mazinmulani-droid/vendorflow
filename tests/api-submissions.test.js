@@ -7,6 +7,7 @@ vi.mock("@/lib/db/repository", () => ({ getRepository: () => repository }));
 
 import { GET as getOne } from "@/app/api/submissions/[id]/route";
 import { GET as list, POST } from "@/app/api/submissions/route";
+import { MAX_SUBMISSIONS_PER_MINUTE } from "@/lib/constants";
 import { buildScenario } from "@/lib/samples/scenarios";
 
 const URL_BASE = "http://test.local/api/submissions";
@@ -51,6 +52,14 @@ describe("POST /api/submissions", () => {
   it("refuses an oversized request before reading it", async () => {
     const response = await post(new FormData(), { "content-length": String(6 * 1024 * 1024) });
     expect(response.status).toBe(413);
+  });
+
+  it("refuses new submissions once the limit for a minute is reached", async () => {
+    repository.countSubmissionsSince = async () => MAX_SUBMISSIONS_PER_MINUTE;
+    const response = await post(scenarioFormData("happy_path"));
+
+    expect(response.status).toBe(429);
+    expect(repository.submissions).toEqual([]);
   });
 
   it("hides internal error details", async () => {

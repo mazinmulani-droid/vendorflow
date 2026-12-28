@@ -116,6 +116,11 @@ export function createFakeRepository({ failOn } = {}) {
       return { id: saved.id, reference_code: saved.reference_code, status: saved.status };
     },
 
+    async countSubmissionsSince() {
+      maybeFail("count");
+      return submissions.length;
+    },
+
     async uploadFile(path, bytes, contentType) {
       maybeFail(`upload:${path.split("/")[1].split("-")[0]}`);
       files.set(path, { bytes, contentType });
